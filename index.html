@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI时代，你是哪种人？</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a18;--panel:#111128;--card:#181830;--border:#2a2a55;
+  --text:#e8e0ff;--muted:#6060a0;
+  --y:#ffe066;--g:#44ff88;--b:#44aaff;--r:#ff4466;--p:#cc44ff;--o:#ff8844;
+  --px:'Press Start 2P',monospace;--body:'Noto Sans SC',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.07) 3px,rgba(0,0,0,.07) 4px);pointer-events:none;z-index:999}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(1px 1px at 15% 20%,rgba(255,255,255,.7) 0%,transparent 100%),radial-gradient(1px 1px at 72% 14%,rgba(255,255,255,.6) 0%,transparent 100%),radial-gradient(1px 1px at 88% 80%,rgba(255,255,255,.35) 0%,transparent 100%),radial-gradient(1px 1px at 55% 45%,rgba(255,255,255,.45) 0%,transparent 100%),radial-gradient(1px 1px at 25% 88%,rgba(255,255,255,.3) 0%,transparent 100%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:20px 16px 80px}
+.screen{display:none}.screen.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes rgbShift{0%,100%{text-shadow:2px 0 var(--r),-2px 0 var(--b)}50%{text-shadow:-2px 0 var(--r),2px 0 var(--b)}}
+@keyframes coinFloat{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-14px);opacity:.5}}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;margin-bottom:24px;background:var(--panel);border:3px solid var(--border)}
+.topbar-logo{font-family:var(--px);font-size:8px;color:var(--y);text-shadow:0 0 8px var(--y)}
+.topbar-ver{font-family:var(--px);font-size:7px;color:var(--muted)}
+.start-wrap{background:var(--panel);border:4px solid var(--y);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--y),0 0 60px rgba(255,224,102,.15);padding:40px 28px 36px;text-align:center;position:relative;overflow:hidden}
+.start-wrap::before{content:'█';position:absolute;top:8px;left:8px;font-family:var(--px);font-size:10px;color:var(--y);opacity:.4}
+.start-wrap::after{content:'█';position:absolute;bottom:8px;right:8px;font-family:var(--px);font-size:10px;color:var(--y);opacity:.4}
+.start-eyebrow{font-family:var(--px);font-size:7px;color:var(--muted);letter-spacing:2px;margin-bottom:16px}
+.start-title{font-family:var(--px);font-size:clamp(13px,4.5vw,18px);color:var(--y);text-shadow:3px 3px 0 #886600,0 0 25px rgba(255,224,102,.5);line-height:2.2;margin-bottom:6px}
+.start-sub{font-family:var(--px);font-size:7px;color:var(--g);text-shadow:1px 1px 0 #004422;margin-bottom:28px;line-height:2}
+.hero-wrap{position:relative;min-height:200px;display:flex;justify-content:center;align-items:flex-end;margin-bottom:28px}
+.hero-float{animation:float 2.2s ease-in-out infinite}
+.coin{position:absolute;animation:coinFloat 1.8s ease-in-out infinite}
+.start-desc{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:28px;max-width:360px;margin-left:auto;margin-right:auto}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:28px}
+.pill{font-size:11px;padding:5px 10px;border:2px solid var(--border);color:var(--muted);background:var(--card)}
+.btn-start{display:block;width:100%;padding:18px;background:var(--y);color:var(--bg);font-family:var(--px);font-size:11px;border:none;cursor:pointer;letter-spacing:3px;box-shadow:0 6px 0 #886600,0 0 25px rgba(255,224,102,.35);transition:all .1s}
+.btn-start:hover{transform:translateY(3px);box-shadow:0 3px 0 #886600}
+.start-hint{font-family:var(--px);font-size:6px;color:var(--muted);margin-top:14px;line-height:2.5}
+.blink{animation:blink 1.2s step-end infinite}
+.hud{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:10px 14px;background:var(--panel);border:3px solid var(--border)}
+.hud-lbl{font-family:var(--px);font-size:7px;color:var(--muted);white-space:nowrap}
+.hp-wrap{flex:1;height:14px;background:#070718;border:2px solid var(--border);overflow:hidden}
+.hp-fill{height:100%;background:linear-gradient(90deg,var(--g),#00ffaa);box-shadow:0 0 8px var(--g);transition:width .4s steps(16)}
+.hud-num{font-family:var(--px);font-size:7px;color:var(--g);white-space:nowrap}
+.scene-bar{padding:8px 16px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 0 #880022}
+.scene-cur{font-family:var(--px);font-size:10px;color:white;animation:blink .8s step-end infinite}
+.scene-txt{font-family:var(--px);font-size:7px;color:white;letter-spacing:1px}
+.q-panel{background:var(--panel);border:4px solid var(--border);border-top:none;padding:28px 22px;margin-bottom:14px}
+.q-text{font-family:var(--px);font-size:clamp(8px,2.8vw,11px);line-height:2.5;color:var(--text);margin-bottom:28px;min-height:56px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{background:var(--card);border:3px solid var(--border);padding:14px 16px;font-family:var(--body);font-size:14px;color:var(--text);cursor:pointer;text-align:left;line-height:1.7;display:flex;align-items:flex-start;gap:14px;box-shadow:0 4px 0 rgba(0,0,0,.5);transition:all .1s;position:relative}
+.opt-k{font-family:var(--px);font-size:9px;color:var(--y);min-width:18px;margin-top:3px;flex-shrink:0}
+.opt:hover{border-color:var(--y);background:#1c1c38;transform:translateX(4px);box-shadow:-4px 4px 0 var(--y)}
+.opt.sel{border-color:var(--g);background:#0c1a14;transform:translateX(6px);box-shadow:-4px 4px 0 var(--g)}
+.opt.sel .opt-k{color:var(--g)}
+.opt.sel::after{content:'◄ OK';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--px);font-size:6px;color:var(--g);animation:blink .8s step-end infinite}
+.filter-wrap{background:var(--panel);border:4px solid var(--b);padding:28px 22px;margin-bottom:14px;box-shadow:0 0 30px rgba(68,170,255,.1)}
+.filter-label{font-family:var(--px);font-size:8px;color:var(--b);letter-spacing:2px;margin-bottom:20px}
+.filter-opts{display:flex;flex-direction:column;gap:8px}
+.fopt{background:var(--card);border:3px solid var(--border);padding:12px 16px;font-family:var(--body);font-size:14px;color:var(--text);cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;box-shadow:0 3px 0 rgba(0,0,0,.5);transition:all .1s}
+.fopt:hover{border-color:var(--b);transform:translateX(4px);box-shadow:-4px 3px 0 var(--b)}
+.fopt.sel{border-color:var(--b);background:#0a1628;box-shadow:-4px 3px 0 var(--b)}
+.fopt-icon{font-size:18px;flex-shrink:0}
+.btn-next{width:100%;padding:16px;background:var(--card);color:var(--muted);font-family:var(--px);font-size:9px;letter-spacing:2px;border:3px solid var(--border);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:all .1s}
+.btn-next.show{opacity:1;pointer-events:all;background:var(--b);color:var(--bg);border-color:#0077cc;box-shadow:0 4px 0 #004488}
+.btn-next.show:hover{transform:translateY(2px);box-shadow:0 2px 0 #004488}
+.result-banner{background:var(--y);padding:12px 20px;text-align:center;box-shadow:0 4px 0 #886600}
+.result-banner-txt{font-family:var(--px);font-size:10px;color:var(--bg);letter-spacing:2px;animation:rgbShift 2s ease-in-out infinite}
+.result-card{background:var(--panel);border:4px solid var(--y);border-top:none;padding:32px 24px;margin-bottom:16px;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--y),0 0 50px rgba(255,224,102,.1)}
+.char-stage{display:flex;flex-direction:column;align-items:center;margin-bottom:24px}
+.char-art{animation:float 2s ease-in-out infinite;image-rendering:pixelated}
+.char-shadow{width:100px;height:8px;background:radial-gradient(ellipse,rgba(255,224,102,.25) 0%,transparent 70%);margin-top:4px}
+.char-badge{font-family:var(--px);font-size:6px;color:var(--muted);margin-top:8px;background:var(--card);padding:4px 12px;border:2px solid var(--border);letter-spacing:2px}
+.class-you{font-family:var(--px);font-size:7px;color:var(--muted);letter-spacing:3px;text-align:center;margin-bottom:8px}
+.class-name{font-family:var(--px);font-size:clamp(15px,5.5vw,22px);color:var(--y);text-shadow:3px 3px 0 #886600;text-align:center;line-height:1.8;margin-bottom:4px}
+.class-en{font-family:var(--px);font-size:7px;color:var(--muted);letter-spacing:3px;text-align:center;margin-bottom:8px;opacity:.75;text-transform:uppercase}
+.class-tag{font-family:var(--px);font-size:8px;color:var(--g);text-shadow:1px 1px 0 #004422;text-align:center;line-height:2;margin-bottom:28px}
+.sec{font-family:var(--px);font-size:8px;color:var(--b);letter-spacing:2px;margin-bottom:14px}
+.dims{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.dim-hd{display:flex;justify-content:space-between;margin-bottom:5px}
+.dim-lbl{font-family:var(--px);font-size:6px;color:var(--muted)}
+.dim-sc{font-family:var(--px);font-size:6px}
+.dim-track{height:8px;background:#070718;border:2px solid var(--border)}
+.dim-fill{height:100%;transition:width 1s steps(20)}
+.dim-cmt{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
+.rdesc{background:var(--card);border:3px solid var(--border);border-left:4px solid var(--g);padding:16px 18px;font-size:14px;line-height:2;color:var(--text);margin-bottom:16px}
+.rdesc strong{color:var(--y)}
+.sting{background:var(--r);padding:12px 16px;margin-bottom:22px;font-family:var(--px);font-size:7px;color:white;line-height:2.2;box-shadow:0 3px 0 #880022}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.pf-card{background:var(--card);border:3px solid var(--border);padding:16px 14px}
+.pf-card.past{border-left:4px solid var(--p)}
+.pf-card.future{border-left:4px solid var(--g)}
+.pf-lbl{font-family:var(--px);font-size:6px;letter-spacing:2px;margin-bottom:10px}
+.pf-lbl.past{color:var(--p)}.pf-lbl.future{color:var(--g)}
+.pf-icon{font-size:24px;margin-bottom:6px;display:block}
+.pf-title{font-family:var(--px);font-size:7px;color:var(--y);line-height:2;margin-bottom:6px}
+.pf-desc{font-size:12px;color:var(--muted);line-height:1.7}
+.pe-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+.pe-card{background:var(--card);border:3px solid var(--border);padding:16px 14px}
+.pe-card.partner{border-left:4px solid var(--g)}
+.pe-card.enemy{border-left:4px solid var(--r)}
+.pe-lbl{font-family:var(--px);font-size:6px;letter-spacing:2px;margin-bottom:10px}
+.pe-lbl.partner{color:var(--g)}.pe-lbl.enemy{color:var(--r)}
+.pe-icon{font-size:20px;margin-bottom:6px;display:block}
+.pe-name{font-family:var(--px);font-size:7px;color:var(--y);line-height:2;margin-bottom:4px}
+.pe-en{font-family:var(--px);font-size:5.5px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}
+.pe-why{font-size:12px;color:var(--muted);line-height:1.7}
+.share-panel{background:var(--bg);border:4px solid var(--p);padding:28px 24px;text-align:center;box-shadow:0 0 30px rgba(204,68,255,.2);margin-bottom:14px}
+.share-lbl{font-family:var(--px);font-size:7px;color:var(--p);letter-spacing:2px;margin-bottom:14px;text-shadow:0 0 10px var(--p)}
+.share-name{font-family:var(--px);font-size:clamp(11px,3.5vw,16px);color:var(--y);text-shadow:2px 2px 0 #886600;line-height:2;letter-spacing:2px;margin-bottom:4px}
+.share-en{font-family:var(--px);font-size:6px;color:var(--muted);letter-spacing:3px;margin-bottom:12px;text-transform:uppercase}
+.share-hook{font-size:13px;color:var(--text);line-height:1.9;margin-bottom:6px}
+.share-cta{font-family:var(--px);font-size:6px;color:var(--muted);line-height:2.5;margin-bottom:18px}
+.btn-copy{display:inline-block;padding:14px 28px;background:var(--p);color:white;font-family:var(--px);font-size:8px;border:none;cursor:pointer;letter-spacing:2px;box-shadow:0 4px 0 #6600aa;transition:all .1s}
+.btn-copy:hover{transform:translateY(2px);box-shadow:0 2px 0 #6600aa}
+.btn-retry{display:block;width:100%;padding:14px;background:transparent;border:3px solid var(--border);color:var(--muted);font-family:var(--px);font-size:8px;cursor:pointer;letter-spacing:2px;box-shadow:0 3px 0 rgba(0,0,0,.5);transition:all .1s}
+.btn-retry:hover{border-color:var(--r);color:var(--r)}
+.disc{text-align:center;font-family:var(--px);font-size:6px;color:var(--border);margin-top:24px;line-height:2.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <div class="topbar-logo">WHO IS MY AI</div>
+  <div class="topbar-ver">🤖💰🎮</div>
+</div>
+
+<!-- START -->
+<div id="s-start" class="screen active">
+<div class="start-wrap">
+  <div class="start-eyebrow">— AI MIRROR TEST —</div>
+  <div class="start-title">AI时代<br>你是哪种人？</div>
+  <div class="start-sub">17种真实画像 · 总有一个说的是你</div>
+  <div class="hero-wrap">
+    <div class="coin" style="top:8px;left:20%;animation-delay:.2s">
+      <svg width="20" height="20" viewBox="0 0 4 4" style="image-rendering:pixelated;width:20px;height:20px"><rect x="1" y="0" width="2" height="1" fill="#FFD700"/><rect x="0" y="1" width="4" height="2" fill="#FFD700"/><rect x="1" y="1" width="2" height="2" fill="#ffee88"/><rect x="1" y="3" width="2" height="1" fill="#FFD700"/></svg>
+    </div>
+    <div class="coin" style="top:4px;right:16%;animation-delay:.7s">
+      <svg width="14" height="14" viewBox="0 0 4 4" style="image-rendering:pixelated;width:14px;height:14px"><rect x="1" y="0" width="2" height="1" fill="#FFD700"/><rect x="0" y="1" width="4" height="2" fill="#FFD700"/><rect x="1" y="3" width="2" height="1" fill="#FFD700"/></svg>
+    </div>
+    <div class="hero-float">
+      <svg width="160" height="192" viewBox="0 0 20 24" style="image-rendering:pixelated;width:160px;height:192px">
+        <rect x="5" y="1" width="10" height="8" fill="#334"/><rect x="4" y="2" width="1" height="6" fill="#223"/><rect x="15" y="2" width="1" height="6" fill="#223"/>
+        <rect x="6" y="4" width="2" height="2" fill="#44aaff"/><rect x="12" y="4" width="2" height="2" fill="#44aaff"/>
+        <rect x="7" y="5" width="1" height="1" fill="#88ddff"/><rect x="13" y="5" width="1" height="1" fill="#88ddff"/>
+        <rect x="9" y="3" width="2" height="1" fill="#ffe066"/><rect x="10" y="4" width="1" height="1" fill="#ffe066"/>
+        <rect x="9" y="5" width="1" height="1" fill="#ffe066"/><rect x="9" y="7" width="1" height="1" fill="#ffe066"/>
+        <rect x="4" y="9" width="12" height="10" fill="#445"/><rect x="3" y="10" width="1" height="8" fill="#334"/><rect x="16" y="10" width="1" height="8" fill="#334"/>
+        <rect x="5" y="10" width="2" height="1" fill="#44aaff"/><rect x="7" y="10" width="1" height="3" fill="#44aaff"/><rect x="7" y="12" width="3" height="1" fill="#44aaff"/>
+        <rect x="13" y="11" width="2" height="1" fill="#ff4466"/><rect x="13" y="11" width="1" height="3" fill="#ff4466"/>
+        <rect x="8" y="10" width="4" height="4" fill="#0a0a1a"/><rect x="9" y="11" width="2" height="2" fill="#ffe066"/>
+        <rect x="6" y="19" width="3" height="4" fill="#334"/><rect x="11" y="19" width="3" height="4" fill="#334"/>
+        <rect x="5" y="22" width="5" height="2" fill="#223"/><rect x="10" y="22" width="5" height="2" fill="#223"/>
+        <rect x="5" y="23" width="2" height="1" fill="#44aaff"/><rect x="13" y="23" width="2" height="1" fill="#44aaff"/>
+      </svg>
+    </div>
+  </div>
+  <p class="start-desc">2步定位 + 15道题，测出你在AI时代的真实样子。有前世、有未来、有你最讨厌的人。</p>
+
+  <button class="btn-start" onclick="startQuiz()">▶ PRESS START</button>
+  <div class="start-hint"><span class="blink">★</span> 2步定位 + 15题 · 约3分钟 <span class="blink">★</span></div>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div id="s-quiz" class="screen">
+  <div class="hud">
+    <div class="hud-lbl">STAGE</div>
+    <div class="hp-wrap"><div class="hp-fill" id="prog" style="width:0%"></div></div>
+    <div class="hud-num" id="qnum">1/15</div>
+  </div>
+  <div class="scene-bar" id="scene-bar" style="background:var(--r)"><div class="scene-cur">▶</div><div class="scene-txt" id="q-scene">SCENE</div></div>
+  <div id="filter-area"></div>
+  <div id="q-area" style="display:none">
+    <div class="q-panel">
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+  </div>
+  <button class="btn-next" id="btn-next" onclick="nextStep()">CONFIRM ▶</button>
+</div>
+
+<!-- RESULT -->
+<div id="s-result" class="screen">
+  <div class="result-banner"><div class="result-banner-txt">★ CHARACTER IDENTIFIED ★</div></div>
+  <div class="result-card">
+    <div class="char-stage">
+      <div id="r-char" class="char-art"></div>
+      <div class="char-shadow"></div>
+      <div class="char-badge" id="r-badge">LV.99 UNLOCKED</div>
+    </div>
+    <div class="class-you">YOU ARE</div>
+    <div class="class-name" id="r-name"></div>
+    <div class="class-en" id="r-en"></div>
+    <div class="class-tag" id="r-tag"></div>
+    <div class="sec">▌ ABILITY STATS</div>
+    <div class="dims" id="r-dims"></div>
+    <div class="sec">▌ 真实画像</div>
+    <div class="rdesc" id="r-desc"></div>
+    <div class="sting" id="r-sting"></div>
+    <div class="sec">▌ 你的前世 & 未来</div>
+    <div class="pf-grid" id="r-pf"></div>
+    <div class="sec">▌ 最佳创业伙伴 & 最讨厌的人</div>
+    <div class="pe-grid" id="r-pe"></div>
+  </div>
+  <div class="share-panel">
+    <div class="share-lbl">★ SHARE YOUR CHARACTER ★</div>
+    <div class="share-name" id="s-name"></div>
+    <div class="share-en" id="s-en"></div>
+    <div class="share-hook" id="s-hook"></div>
+    <div class="share-cta">你是哪种？来测一下 ↓ whoismyai.cn</div>
+    <button class="btn-copy" onclick="doCopy()">复制分享文案 📋</button>
+  </div>
+  <button class="btn-retry" onclick="reset()">↩ RETRY FROM START</button>
+  <div class="disc">仅供娱乐 · 不构成任何建议<br>whoismyai.cn</div>
+</div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// PIXEL ART — RPG manga style, vivid poses
+// 20×24 grid displayed at 160×192px
+// ══════════════════════════════════════════════════════
+function mkSvg(rects,w=160,h=192){
+  return `<svg width="${w}" height="${h}" viewBox="0 0 20 24" style="image-rendering:pixelated;width:${w}px;height:${h}px">`
+    +rects.map(([x,y,W,H,c])=>`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${c}"/>`).join('')
+    +'</svg>';
+}
+
+const ARTS={
+  ninja:mkSvg([
+    [4,0,12,4,'#111'],[3,1,1,4,'#0a0a0a'],[16,1,1,4,'#0a0a0a'],[5,1,10,2,'#1a1a1a'],
+    [5,2,3,2,'#001833'],[12,2,3,2,'#001833'],
+    [6,3,2,1,'#44aaff'],[12,3,2,1,'#44aaff'],[6,3,1,1,'#88ddff'],[12,3,1,1,'#88ddff'],
+    [4,4,12,3,'#111'],[8,7,4,2,'#1a1a1a'],
+    [3,9,14,9,'#1a1a2e'],[2,10,1,8,'#111'],[17,10,1,8,'#111'],
+    [4,10,4,1,'#44aaff'],[4,12,6,1,'#44aaff'],[8,10,1,3,'#44aaff'],
+    [13,11,3,1,'#ff4466'],[13,11,1,3,'#ff4466'],[7,15,6,1,'#44ff88'],
+    [4,16,12,1,'#44aaff'],
+    [0,12,4,5,'#0d1f37'],[0,12,4,1,'#44aaff'],[1,13,2,1,'#44aaff'],[1,14,3,1,'#44ff88'],[1,15,2,1,'#ff4466'],
+    [0,10,4,2,'#111'],[17,13,3,3,'#1a1a2e'],
+    [6,18,4,5,'#0d0d1a'],[11,18,4,3,'#0d0d1a'],
+    [5,22,5,2,'#080810'],[10,22,6,1,'#0a0a14'],[10,20,5,2,'#0d0d1a'],
+    [5,23,2,1,'#44aaff'],[13,23,2,1,'#44aaff'],
+  ]),
+  creator:mkSvg([
+    [3,0,14,2,'#111'],[2,1,16,1,'#333'],[5,0,1,3,'#ff4466'],[9,0,1,3,'#ff4466'],[13,0,1,3,'#ff4466'],
+    [4,2,12,6,'#ffe0cc'],[3,3,1,5,'#ffe0cc'],[16,3,1,5,'#ffe0cc'],
+    [5,4,3,2,'#fff'],[12,4,3,2,'#fff'],[6,5,1,1,'#222'],[13,5,1,1,'#222'],
+    [8,7,4,1,'#cc8866'],[7,6,1,1,'#cc8866'],[12,6,1,1,'#cc8866'],
+    [3,8,14,10,'#cc2244'],[2,9,1,9,'#aa1133'],[17,9,1,9,'#aa1133'],
+    [4,8,12,1,'#ff4466'],[4,17,12,1,'#ff4466'],
+    [9,11,2,1,'#FFD700'],[8,12,4,1,'#FFD700'],[9,13,2,1,'#FFD700'],
+    [10,10,1,1,'#FFD700'],[8,10,1,1,'#FFD700'],
+    [0,9,4,5,'#222'],[0,9,4,1,'#333'],[0,13,4,1,'#333'],
+    [1,10,1,1,'#fff'],[2,10,1,1,'#fff'],[1,12,2,1,'#fff'],
+    [0,8,2,1,'#ff4466'],[2,8,2,1,'#fff'],
+    [16,10,4,3,'#FFD700'],[17,9,2,1,'#cc9900'],[18,13,2,2,'#FFD700'],
+    [6,18,3,5,'#aa1133'],[11,18,3,5,'#aa1133'],[5,22,5,2,'#880022'],[10,22,5,2,'#880022'],
+  ]),
+  builder:mkSvg([
+    [4,0,12,4,'#1a1a1a'],[3,1,2,4,'#111'],[15,1,2,4,'#111'],
+    [8,0,4,1,'#444'],[6,1,2,1,'#333'],[12,1,2,1,'#333'],
+    [4,4,12,5,'#ffe0cc'],[3,5,1,5,'#ffe0cc'],[16,5,1,5,'#ffe0cc'],
+    [5,6,3,2,'#fff'],[12,6,3,2,'#fff'],[7,7,1,1,'#222'],[13,7,1,1,'#222'],
+    [8,9,4,1,'#cc8866'],[8,9,2,1,'#fff'],
+    [3,10,14,9,'#0d2137'],[2,11,1,8,'#0a1a2a'],[17,11,1,8,'#0a1a2a'],
+    [6,10,8,2,'#1a3a5c'],
+    [4,12,4,1,'#44aaff'],[9,13,6,1,'#44ff88'],[4,14,3,1,'#ff4466'],
+    [8,15,7,1,'#44aaff'],[4,16,5,1,'#ffe066'],[10,17,4,1,'#44ff88'],
+    [0,12,4,6,'#0d2137'],[0,12,4,1,'#1a3a5c'],[0,17,4,1,'#1a3a5c'],
+    [1,13,2,1,'#44aaff'],[1,14,3,1,'#44ff88'],[1,15,2,1,'#ff4466'],[1,16,3,1,'#ffe066'],
+    [17,13,3,4,'#0d2137'],[18,14,1,2,'#44ff88'],
+    [6,19,4,4,'#0a1a2a'],[10,19,4,4,'#0a1a2a'],[5,22,5,2,'#111'],[10,22,5,2,'#111'],
+  ]),
+  quant:mkSvg([
+    [5,0,10,3,'#222'],[4,1,1,3,'#111'],[15,1,1,3,'#111'],[7,0,6,1,'#333'],
+    [4,3,12,6,'#ffe0cc'],[3,4,1,5,'#ffe0cc'],[16,4,1,5,'#ffe0cc'],
+    [5,4,4,2,'#fff'],[11,4,4,2,'#fff'],[7,5,1,1,'#222'],[13,5,1,1,'#222'],
+    [6,4,3,1,'#553311'],[11,4,3,1,'#553311'],[8,8,4,1,'#cc8866'],
+    [4,9,12,9,'#0d3b14'],[3,10,1,8,'#0a2a0e'],[16,10,1,8,'#0a2a0e'],
+    [8,9,4,9,'#fff'],[9,9,2,3,'#2ecc8a'],[9,12,2,5,'#1aa870'],
+    [7,9,1,4,'#1a5c28'],[12,9,1,4,'#1a5c28'],
+    [0,10,4,7,'#0d1a0d'],[0,10,4,1,'#1a3a1a'],[0,16,4,1,'#1a3a1a'],
+    [1,15,1,1,'#44ff88'],[2,14,1,2,'#44ff88'],[3,12,1,4,'#44ff88'],[1,11,1,1,'#ff4466'],
+    [16,9,4,6,'#0d1a0d'],
+    [17,14,1,1,'#44ff88'],[18,13,1,2,'#44ff88'],[19,11,1,4,'#44ff88'],
+    [6,18,3,5,'#0a2a0e'],[11,18,3,5,'#0a2a0e'],[5,22,5,2,'#081a09'],[10,22,5,2,'#081a09'],
+  ]),
+  effpro:mkSvg([
+    [5,0,10,3,'#332200'],[4,1,1,3,'#442200'],[15,1,1,3,'#442200'],
+    [4,3,12,6,'#ffe0cc'],[3,4,1,5,'#ffe0cc'],[16,4,1,5,'#ffe0cc'],
+    [6,4,2,2,'#fff'],[12,4,2,2,'#fff'],[7,5,1,1,'#333'],[13,5,1,1,'#333'],
+    [8,5,2,1,'#333'],[8,8,4,1,'#cc8866'],
+    [6,6,2,1,'#ddbbaa'],[12,6,2,1,'#ddbbaa'],
+    [4,9,12,9,'#223366'],[3,10,1,8,'#112255'],[16,10,1,8,'#112255'],
+    [8,9,4,9,'#fff'],[9,9,2,3,'#ff4466'],[9,12,2,5,'#cc2244'],
+    [7,9,1,3,'#334477'],[12,9,1,3,'#334477'],
+    [0,10,4,6,'#222'],[0,10,4,1,'#333'],[0,15,4,1,'#333'],
+    [1,11,2,1,'#44aaff'],[1,12,3,1,'#44ff88'],[1,13,1,1,'#ff4466'],[2,14,2,1,'#ffe066'],
+    [16,9,4,3,'#44aaff'],[16,12,2,1,'#44aaff'],[17,10,2,1,'#fff'],[17,11,2,1,'#fff'],
+    [6,18,3,5,'#112255'],[11,18,3,5,'#112255'],[5,22,5,2,'#000'],[10,22,5,2,'#000'],
+  ]),
+  khunter:mkSvg([
+    [5,0,10,4,'#553311'],[4,1,2,4,'#442200'],[14,1,2,4,'#442200'],
+    [6,0,3,1,'#664422'],[13,0,2,1,'#664422'],
+    [4,4,12,6,'#ffe0cc'],[3,5,1,5,'#ffe0cc'],[16,5,1,5,'#ffe0cc'],
+    [5,5,4,1,'#333'],[11,5,4,1,'#333'],
+    [6,6,2,1,'#886655'],[12,6,2,1,'#886655'],
+    [7,4,1,1,'#ddbbaa'],[12,4,1,1,'#ddbbaa'],
+    [7,8,6,1,'#cc8866'],[6,7,1,1,'#cc8866'],[13,7,1,1,'#cc8866'],
+    [15,5,1,2,'#44aaff'],[15,7,1,1,'#44aaff'],
+    [3,10,14,8,'#445566'],[2,11,1,7,'#334455'],[17,11,1,7,'#334455'],
+    [5,10,3,1,'#556677'],[12,10,3,1,'#556677'],
+    [0,10,3,8,'#222'],[0,10,3,1,'#333'],[0,17,3,1,'#333'],
+    [1,11,1,1,'#ff4466'],[1,12,2,1,'#44aaff'],[1,13,1,1,'#ffe066'],
+    [1,14,2,1,'#44ff88'],[1,15,1,1,'#cc44ff'],[1,16,2,1,'#ff8844'],
+    [2,9,2,2,'#ff4466'],[3,9,1,2,'#ff4466'],
+    [6,18,4,5,'#334455'],[10,18,4,5,'#334455'],[5,22,5,2,'#223344'],[10,22,5,2,'#223344'],
+  ]),
+  dreamer:mkSvg([
+    [5,0,10,3,'#553311'],[4,1,1,3,'#664422'],[15,1,1,3,'#664422'],
+    [4,3,12,6,'#ffe0cc'],[3,4,1,5,'#ffe0cc'],[16,4,1,5,'#ffe0cc'],
+    [6,4,2,2,'#fff'],[12,4,2,2,'#fff'],[7,5,1,1,'#553300'],[13,5,1,1,'#553300'],
+    [8,8,4,1,'#cc8866'],[7,8,1,1,'#cc8866'],[12,8,1,1,'#cc8866'],
+    [3,9,14,9,'#2d5a27'],[2,10,1,8,'#1e3d1a'],[17,10,1,8,'#1e3d1a'],
+    [7,9,6,1,'#44aa22'],[6,11,8,1,'#44aa22'],
+    [0,11,4,6,'#1a237e'],[0,11,4,1,'#3949ab'],[0,16,4,1,'#3949ab'],
+    [1,12,2,1,'#FFD700'],[1,13,3,1,'#fff'],[1,14,2,1,'#fff'],
+    [16,10,4,5,'#fff'],[17,11,2,1,'#cc2244'],[17,12,2,1,'#888'],[17,13,2,1,'#cc2244'],
+    [6,18,4,5,'#1e3d1a'],[10,18,4,5,'#1e3d1a'],[5,22,5,2,'#111'],[10,22,5,2,'#111'],
+  ]),
+  firstmover:mkSvg([
+    [5,0,10,3,'#111'],[4,1,1,3,'#0a0a0a'],[15,1,1,3,'#0a0a0a'],
+    [6,0,8,1,'#222'],[7,1,6,1,'#333'],
+    [4,3,12,6,'#ffe0cc'],[3,4,1,5,'#ffe0cc'],[16,4,1,5,'#ffe0cc'],
+    [6,4,2,2,'#fff'],[12,4,2,2,'#fff'],[7,5,1,1,'#222'],[13,5,1,1,'#222'],
+    [7,8,6,1,'#cc8866'],[6,7,2,1,'#cc8866'],[12,7,2,1,'#cc8866'],
+    [7,8,1,1,'#fff'],[9,8,2,1,'#fff'],[11,8,1,1,'#fff'],
+    [4,9,12,9,'#cc2244'],[3,10,1,8,'#aa1133'],[16,10,1,8,'#aa1133'],
+    [8,9,4,9,'#fff'],[9,9,2,3,'#cc2244'],[9,12,2,5,'#aa1133'],
+    [7,9,1,4,'#bb1133'],[12,9,1,4,'#bb1133'],
+    [16,10,4,5,'#FFD700'],[17,10,2,1,'#cc9900'],[16,10,1,5,'#cc9900'],
+    [17,11,2,3,'#ffee88'],[17,14,2,1,'#cc9900'],
+    [0,9,2,2,'#aaa'],[1,8,1,3,'#888'],[0,11,2,6,'#aaa'],[1,11,1,5,'#ccc'],[0,16,2,2,'#888'],
+    [2,2,3,1,'#FFD700'],[8,3,3,1,'#FFD700'],[14,2,3,1,'#FFD700'],
+    [5,11,3,3,'#FFD700'],[5,11,3,1,'#cc9900'],[5,13,3,1,'#cc9900'],[6,12,1,1,'#111'],
+    [6,18,3,5,'#880022'],[11,18,3,5,'#880022'],[5,22,5,2,'#660011'],[10,22,5,2,'#660011'],
+  ]),
+  overseas:mkSvg([
+    [5,0,10,3,'#332200'],[4,1,1,3,'#553311'],[15,1,1,3,'#553311'],
+    [4,3,12,6,'#ffe0cc'],[3,4,1,5,'#ffe0cc'],[16,4,1,5,'#ffe0cc'],
+    [6,4,2,2,'#fff'],[12,4,2,2,'#fff'],[7,5,1,1,'#222'],[13,5,1,1,'#222'],
+    [7,8,6,1,'#cc8866'],[6,7,1,1,'#cc8866'],[13,7,1,1,'#cc8866'],
+    [7,8,1,1,'#fff'],[9,8,2,1,'#fff'],[11,8,1,1,'#fff'],
+    [3,9,14,9,'#1a6b3c'],[2,10,1,8,'#135a30'],[17,10,1,8,'#135a30'],
+    [8,10,4,4,'#1a4fff'],[9,10,2,1,'#fff'],[8,12,4,1,'#fff'],[9,14,2,1,'#1a4fff'],
+    [8,11,1,2,'#fff'],[11,11,1,2,'#fff'],
+    [0,10,3,5,'#1a6b3c'],[0,11,3,1,'#FFD700'],[0,13,3,1,'#FFD700'],[1,12,2,1,'#fff'],
+    [17,9,3,5,'#1a6b3c'],[17,10,3,1,'#FFD700'],[17,13,3,1,'#FFD700'],[18,11,2,1,'#fff'],
+    [5,9,4,1,'#2ecc8a'],[11,9,4,1,'#2ecc8a'],
+    [6,18,4,5,'#0d5c2e'],[10,18,4,5,'#0d5c2e'],[5,22,5,2,'#0a4a22'],[10,22,5,2,'#0a4a22'],
+  ]),
+  silver:mkSvg([
+    [4,0,12,3,'#cc6688'],[3,1,2,3,'#aa4466'],[15,1,2,3,'#aa4466'],
+    [6,0,3,1,'#ff88aa'],[11,0,3,1,'#ff88aa'],
+    [4,3,12,6,'#ffe0cc'],[3,4,1,5,'#ffe0cc'],[16,4,1,5,'#ffe0cc'],
+    [5,4,4,2,'#fff'],[11,4,4,2,'#fff'],[6,5,2,1,'#553300'],[12,5,2,1,'#553300'],
+    [6,8,8,1,'#cc8866'],[5,7,2,1,'#cc8866'],[13,7,2,1,'#cc8866'],
+    [7,8,1,1,'#fff'],[11,8,1,1,'#fff'],
+    [4,7,2,1,'#ff8899'],[14,7,2,1,'#ff8899'],
+    [3,9,14,9,'#ff88aa'],[2,10,1,8,'#dd6688'],[17,10,1,8,'#dd6688'],
+    [7,9,6,2,'#ff99bb'],
+    [5,12,2,2,'#fff'],[5,13,2,2,'#ff4466'],
+    [9,11,2,2,'#fff'],[9,12,2,2,'#ff4466'],
+    [13,12,2,2,'#fff'],[13,13,2,2,'#ff4466'],
+    [16,9,4,5,'#222'],[16,9,4,1,'#444'],[17,10,2,3,'#ff88aa'],
+    [15,6,2,2,'#FFD700'],[15,8,1,1,'#FFD700'],[16,6,1,1,'#FFD700'],
+    [19,6,1,3,'#FFD700'],[15,6,1,3,'#FFD700'],
+    [6,18,4,5,'#dd6688'],[10,18,4,5,'#dd6688'],[5,22,5,2,'#bb4466'],[10,22,5,2,'#bb4466'],
+  ]),
+  vet:mkSvg([
+    [5,0,10,3,'#222'],[4,1,1,3,'#111'],[15,1,1,3,'#111'],[7,0,6,1,'#333'],
+    [4,3,12,6,'#ffe0cc'],[3,4,1,5,'#ffe0cc'],[16,4,1,5,'#ffe0cc'],
+    [6,4,2,2,'#fff'],[12,4,2,2,'#fff'],[7,5,1,1,'#222'],[13,5,1,1,'#222'],
+    [7,8,6,1,'#cc8866'],[6,7,1,1,'#cc8866'],[13,7,1,1,'#cc8866'],
+    [7,8,1,1,'#fff'],[9,8,2,1,'#fff'],[11,8,1,1,'#fff'],
+    [4,9,12,9,'#1a237e'],[3,10,1,8,'#111a5e'],[16,10,1,8,'#111a5e'],
+    [8,9,4,9,'#fff'],[9,9,2,3,'#FFD700'],[9,12,2,5,'#ffd700'],
+    [7,9,1,4,'#334'],[12,9,1,4,'#334'],
+    [5,11,3,3,'#FFD700'],[5,11,3,1,'#cc9900'],[5,13,3,1,'#cc9900'],[6,12,1,1,'#fff'],
+    [16,10,4,6,'#8B4513'],[16,10,4,1,'#6d3410'],[16,15,4,1,'#6d3410'],
+    [17,8,2,2,'#6d3410'],[17,11,4,1,'#5c2d0a'],[17,12,2,3,'#a0522d'],[18,13,1,1,'#FFD700'],
+    [0,11,3,5,'#222'],[0,11,3,1,'#333'],[0,15,3,1,'#333'],
+    [1,12,1,1,'#44aaff'],[1,13,2,1,'#ff4466'],[1,14,2,1,'#fff'],
+    [6,18,3,5,'#111a5e'],[11,18,3,5,'#111a5e'],[5,22,5,2,'#000'],[10,22,5,2,'#000'],
+  ]),
+  indie:mkSvg([
+    [4,0,12,3,'#553399'],[3,1,2,3,'#442288'],[15,1,2,3,'#442288'],
+    [7,0,6,1,'#6644aa'],[8,0,4,2,'#7755bb'],
+    [4,3,12,6,'#ffe0cc'],[3,4,1,5,'#ffe0cc'],[16,4,1,5,'#ffe0cc'],
+    [5,4,4,2,'#fff'],[11,4,4,2,'#fff'],[7,5,1,1,'#222'],[13,5,1,1,'#222'],
+    [8,8,4,1,'#cc8866'],[6,4,3,1,'#553311'],[11,4,3,1,'#553311'],
+    [3,9,14,9,'#221144'],[2,10,1,8,'#1a0d33'],[17,10,1,8,'#1a0d33'],[6,9,8,2,'#2d1555'],
+    [5,11,2,2,'#44aaff'],[8,11,2,2,'#44ff88'],[11,11,2,2,'#ff4466'],[14,11,2,2,'#FFD700'],
+    [5,14,2,2,'#cc44ff'],[8,14,2,2,'#ff8844'],[11,14,2,2,'#44ffdd'],[14,14,2,2,'#44aaff'],
+    [0,11,4,6,'#1a1a1a'],[0,11,4,1,'#2a2a2a'],[0,16,4,1,'#2a2a2a'],
+    [1,12,2,1,'#cc44ff'],[1,13,3,1,'#44aaff'],[1,14,2,1,'#44ff88'],[1,15,3,1,'#ff4466'],
+    [16,9,4,5,'#221144'],[17,8,2,1,'#221144'],[18,7,1,1,'#221144'],
+    [17,10,2,1,'#fff'],[17,11,2,1,'#fff'],[18,12,1,1,'#fff'],
+    [6,18,4,5,'#1a0d33'],[10,18,4,5,'#1a0d33'],[5,22,5,2,'#110a22'],[10,22,5,2,'#110a22'],
+  ]),
+  newcomer:mkSvg([
+    [7,0,6,2,'#cc8844'],[6,1,8,2,'#dd9955'],[5,2,10,2,'#cc8844'],
+    [4,3,2,2,'#bb7733'],[14,3,2,2,'#bb7733'],
+    [4,4,12,6,'#ffe0cc'],[3,5,1,5,'#ffe0cc'],[16,5,1,5,'#ffe0cc'],
+    [5,5,4,3,'#fff'],[11,5,4,3,'#fff'],
+    [6,6,2,2,'#111'],[12,6,2,2,'#111'],
+    [6,6,1,1,'#222'],[12,6,1,1,'#222'],
+    [7,6,1,1,'#fff'],[13,6,1,1,'#fff'],
+    [5,8,2,1,'#ffaaaa'],[13,8,2,1,'#ffaaaa'],[8,9,4,1,'#cc8866'],
+    [3,10,14,8,'#aabbdd'],[2,11,1,7,'#889aaa'],[17,11,1,7,'#889aaa'],[6,10,8,2,'#bbccee'],
+    [5,12,2,1,'#FFD700'],[9,13,2,1,'#FFD700'],[13,12,2,1,'#FFD700'],
+    [6,14,1,1,'#FFD700'],[10,15,1,1,'#FFD700'],
+    [0,11,4,6,'#222'],[0,11,4,1,'#333'],[0,16,4,1,'#333'],
+    [1,12,2,1,'#44aaff'],[1,13,3,1,'#fff'],[1,14,2,1,'#fff'],[1,15,1,1,'#fff'],
+    [16,10,4,4,'#fff'],[16,10,4,1,'#e0e0e0'],[16,13,4,1,'#e0e0e0'],
+    [17,11,2,1,'#FFD700'],[18,12,1,1,'#FFD700'],[16,14,2,1,'#fff'],
+    [6,18,4,5,'#889aaa'],[10,18,4,5,'#889aaa'],[5,22,5,2,'#778899'],[10,22,5,2,'#778899'],
+  ]),
+  boss:mkSvg([
+    [5,0,10,2,'#ddd'],[4,1,1,3,'#ccc'],[15,1,1,3,'#ccc'],
+    [4,2,12,4,'#ffe0cc'],[3,3,1,4,'#ffe0cc'],[16,3,1,4,'#ffe0cc'],
+    [5,4,4,2,'#fff'],[11,4,4,2,'#fff'],[6,5,2,1,'#553300'],[12,5,2,1,'#553300'],
+    [6,4,3,1,'#553311'],[12,3,3,1,'#553311'],
+    [6,5,1,1,'#886655'],[12,5,1,1,'#886655'],[8,7,4,1,'#cc8866'],
+    [4,8,12,10,'#2c3e50'],[3,9,1,9,'#1a252f'],[16,9,1,9,'#1a252f'],
+    [8,8,4,10,'#fff'],[9,8,2,3,'#FFD700'],[9,11,2,6,'#ffd700'],
+    [7,8,1,4,'#34495e'],[12,8,1,4,'#34495e'],
+    [9,12,2,1,'#FFD700'],[10,13,1,1,'#FFD700'],
+    [16,10,4,6,'#8B4513'],[16,10,4,2,'#6d3410'],[16,15,4,1,'#6d3410'],
+    [17,9,2,2,'#6d3410'],[17,12,3,1,'#FFD700'],[17,13,2,1,'#FFD700'],
+    [0,10,3,6,'#222'],[0,10,3,1,'#333'],[0,15,3,1,'#333'],
+    [1,11,1,2,'#888'],[1,13,1,1,'#888'],[5,14,10,2,'#2c3e50'],
+    [6,18,3,5,'#1a252f'],[11,18,3,5,'#1a252f'],[5,22,5,2,'#111'],[10,22,5,2,'#111'],
+  ]),
+  proenhancer:mkSvg([
+    [5,0,10,3,'#1a237e'],[4,1,1,3,'#111a5e'],[15,1,1,3,'#111a5e'],[7,0,6,1,'#2a3a8e'],
+    [4,3,12,6,'#ffe0cc'],[3,4,1,5,'#ffe0cc'],[16,4,1,5,'#ffe0cc'],
+    [6,4,2,2,'#fff'],[12,4,2,2,'#fff'],[7,5,1,1,'#222'],[13,5,1,1,'#222'],
+    [7,8,6,1,'#cc8866'],[7,8,1,1,'#fff'],[9,8,2,1,'#fff'],[11,8,1,1,'#fff'],
+    [4,9,12,9,'#fff'],[3,10,1,8,'#eee'],[16,10,1,8,'#eee'],
+    [5,9,4,1,'#1a237e'],[11,9,4,1,'#1a237e'],
+    [7,11,6,1,'#1a237e'],[7,13,6,1,'#1a237e'],[7,15,6,1,'#1a237e'],
+    [6,10,1,8,'#1a237e'],[13,10,1,8,'#1a237e'],
+    [5,11,3,3,'#ff4466'],[5,11,3,1,'#cc0022'],[5,13,3,1,'#cc0022'],[6,12,1,1,'#fff'],
+    [0,10,3,6,'#1a237e'],[0,10,3,1,'#2a3a8e'],[0,15,3,1,'#2a3a8e'],
+    [1,11,1,1,'#44aaff'],[1,12,2,1,'#fff'],[1,13,1,1,'#fff'],[1,14,2,1,'#44aaff'],
+    [17,10,3,6,'#222'],[17,10,3,1,'#333'],[17,15,3,1,'#333'],
+    [18,11,2,1,'#44ff88'],[18,12,2,1,'#44ff88'],[18,13,1,1,'#fff'],
+    [6,18,3,5,'#111a5e'],[11,18,3,5,'#111a5e'],[5,22,5,2,'#000'],[10,22,5,2,'#000'],
+  ]),
+  connector:mkSvg([
+    [5,0,10,3,'#553311'],[4,1,1,3,'#664422'],[15,1,1,3,'#664422'],
+    [4,3,12,6,'#ffe0cc'],[3,4,1,5,'#ffe0cc'],[16,4,1,5,'#ffe0cc'],
+    [6,4,2,2,'#fff'],[12,4,2,2,'#fff'],[7,5,1,1,'#222'],[13,5,1,1,'#222'],
+    [7,8,6,1,'#cc8866'],[7,8,1,1,'#fff'],[9,8,2,1,'#fff'],[11,8,1,1,'#fff'],
+    [4,7,2,1,'#ff8899'],[14,7,2,1,'#ff8899'],
+    [3,9,14,9,'#2d5a27'],[2,10,1,8,'#1e3d1a'],[17,10,1,8,'#1e3d1a'],
+    [7,9,6,1,'#44aa22'],
+    [8,11,4,1,'#FFD700'],[7,12,6,1,'#FFD700'],[8,13,4,1,'#FFD700'],
+    [0,10,3,5,'#2d5a27'],
+    [16,10,4,5,'#2d5a27'],
+    [0,11,3,3,'#fff'],
+    [17,11,3,3,'#fff'],
+    [1,12,1,1,'#ff4466'],[18,12,1,1,'#44aaff'],
+    [3,9,1,1,'#FFD700'],[16,9,1,1,'#FFD700'],
+    [0,14,3,1,'#FFD700'],[17,14,3,1,'#FFD700'],
+    [6,18,4,5,'#1e3d1a'],[10,18,4,5,'#1e3d1a'],[5,22,5,2,'#111'],[10,22,5,2,'#111'],
+  ]),
+  studentace:mkSvg([
+    [5,0,10,3,'#cc2244'],[4,1,1,3,'#aa1133'],[15,1,1,3,'#aa1133'],[7,0,6,1,'#dd3355'],
+    [4,3,12,6,'#ffe0cc'],[3,4,1,5,'#ffe0cc'],[16,4,1,5,'#ffe0cc'],
+    [6,4,2,2,'#fff'],[12,4,2,2,'#fff'],[7,5,1,1,'#222'],[13,5,1,1,'#222'],
+    [6,4,3,1,'#553311'],[11,4,3,1,'#553311'],
+    [8,8,4,1,'#cc8866'],[8,9,2,1,'#fff'],
+    [3,9,14,9,'#fff'],[2,10,1,8,'#eee'],[17,10,1,8,'#eee'],
+    [5,9,4,1,'#cc2244'],[11,9,4,1,'#cc2244'],
+    [7,11,6,1,'#888'],[7,13,6,1,'#888'],[7,15,6,1,'#888'],
+    [0,10,4,6,'#222'],[0,10,4,1,'#333'],[0,15,4,1,'#333'],
+    [1,11,2,1,'#cc44ff'],[1,12,3,1,'#44aaff'],[1,13,2,1,'#44ff88'],[1,14,3,1,'#ffe066'],
+    [16,10,4,5,'#cc2244'],[16,10,4,1,'#aa1133'],[16,14,4,1,'#aa1133'],
+    [17,11,2,1,'#FFD700'],[17,12,2,2,'#fff'],
+    [6,18,3,5,'#cc2244'],[11,18,3,5,'#cc2244'],[5,22,5,2,'#880022'],[10,22,5,2,'#880022'],
+  ]),
+};
+
+// ══════════════════════════════════════════════════════
+// TYPE DEFINITIONS — all 21 types, fully positive framing
+// ══════════════════════════════════════════════════════
+const TYPE_SHORT={
+  ninja:'🥷 AI忍者',creator:'🎬 AI内容创作者',
+  builder:'💻 AI造物者',quant:'📈 AI量化玩家',
+  effpro:'🤖 AI效率达人',khunter:'📚 AI信息猎手',dreamer:'💸 AI追梦人',
+  firstmover:'📣 AI变现先行者',overseas:'🌍 AI出海玩家',
+  silver:'👩 AI银发创作者',vet:'💎 AI行业老兵',
+  indie:'🎮 AI独立开发者',newcomer:'👶 AI新生代',boss:'👴 AI转型老板',
+  proenhancer:'👨‍⚕️ AI职业赋能者',connector:'🤝 AI连接者',studentace:'🎓 AI学生卷王',
+};
+
+const TYPES={
+  ninja:{
+    art:'ninja',emoji:'🥷',name:'AI忍者',en:'THE SILENT OPERATOR',
+    tag:'悄悄用AI，让别人去表演',
+    desc:'你是那种会议上一言不发、回去用Claude三分钟搞定所有人花三天做的事的人。你不发教程，不卖课，不在朋友圈安利工具。你只是默默地，比所有人都快。<strong>你的秘密武器不是工具，是你已经把AI变成了思维方式的一部分</strong>。',
+    sting:'你身边人问你用了什么AI，你说"没什么特别的"——这句话本身就是你最大的竞争优势。',
+    past:{icon:'🗡️',title:'前世：锦衣卫',desc:'负责收集情报，悄悄办事，从不出现在史书上，但什么都知道。皇帝信任他，因为他从不邀功。'},
+    future:{icon:'🚀',title:'未来：AI时代的幕后操盘手',desc:'你会在某个没人注意到的时刻，用AI做成一件让所有人震惊的事。那时候他们会问"他是怎么做到的"，而你只会微微一笑。'},
+    dims:{KNOW:92,ACT:90,MON:78,TOOL:92,SOC:30},
+    partner:{key:'overseas',reason:'你做事，他变现，天然分工'},
+    enemy:{key:'khunter',reason:'他在表演你在做的事，你一眼看穿但懒得揭穿'},
+    hook:'测了AI时代人格，我是「AI忍者 THE SILENT OPERATOR」——悄悄用AI，让别人去表演。你是哪种？',
+  },
+  creator:{
+    art:'creator',emoji:'🎬',name:'AI内容创作者',en:'THE CONTENT CREATOR',
+    tag:'用AI做内容，视觉或叙事，已经找到自己的方式',
+    desc:'你用可灵/即梦拍AI短剧，评论区全是"续集续集"。你已经意识到<strong>观众要的不是技术，是故事</strong>，而AI刚好帮你把故事的生产速度提高了100倍。你的核心竞争力是你比技术工程师更懂人性。',
+    sting:'你的创作风格是真实的护城河——别人拿同样的工具做不出你的东西。',
+    past:{icon:'🎭',title:'前世：说书人',desc:'走遍四方，靠一张嘴让所有人入迷。他不需要舞台，不需要道具，只需要知道观众想听什么故事。'},
+    future:{icon:'🌟',title:'未来：AI内容品牌创始人',desc:'你会是第一批把AI内容做成真正个人品牌的人。无论视觉还是叙事，你正在建立别人难以复制的风格——这是AI时代最值钱的东西之一。'},
+    dims:{KNOW:70,ACT:90,MON:80,TOOL:75,SOC:70},
+    partner:{key:'creator',reason:'你要故事，他出画面，内容质量翻倍'},
+    enemy:{key:'khunter',reason:'他收藏了你所有的教程，就是没开始做'},
+    hook:'测了AI时代人格，我是「AI内容创作者 THE CONTENT CREATOR」——用AI做内容，已经找到自己的方式😄 你是哪种？',
+  },
+  builder:{
+    art:'builder',emoji:'💻',name:'AI造物者',en:'THE BUILDER',
+    tag:'用AI把想法变成真实运行的东西',
+    desc:'你用Cursor/Claude Code把想法变成真实运行的产品。你技术上不一定是最强的，但你有一个真正懂代码的人往往没有的东西：<strong>你知道用户真正需要什么</strong>。你在技术和需求之间找到了那个平衡点。',
+    sting:'你做出来的东西比你的代码质量更有价值——因为你知道做什么，而大多数人只知道怎么做。',
+    past:{icon:'🔨',title:'前世：发明家学徒',desc:'跟着师傅学了三年，别人说他的工艺不够精湛，但他做出来的东西是全村唯一有人用的。'},
+    future:{icon:'💡',title:'未来：某个细分领域的第一个AI产品',desc:'你最终会做出一个让自己都惊讶的东西——不是因为你技术最好，而是你比那些懂技术的人更懂用户需要什么。'},
+    dims:{KNOW:70,ACT:88,MON:55,TOOL:82,SOC:50},
+    partner:{key:'creator',reason:'你做工具，他做内容，产品+传播完美组合'},
+    enemy:{key:'khunter',reason:'他把你的产品加入收藏夹，研究了三个月，还没开始用'},
+    hook:'测了AI时代人格，我是「AI造物者 THE BUILDER」——用AI把想法变成真实运行的东西💪 你是哪种？',
+  },
+  quant:{
+    art:'quant',emoji:'📈',name:'AI量化玩家',en:'THE QUANT PLAYER',
+    tag:'用AI把市场变成可以计算的系统',
+    desc:'你用Python+AI搭建了自己的量化框架，把交易变成了一套可以测试和迭代的系统。你对数据的直觉和对模型的理解是真实的资产。你最清楚的一件事是：<strong>系统比直觉更可靠，但搭系统需要比直觉更深的理解</strong>。',
+    sting:'你的AI策略在回测中完美，这说明你的逻辑是对的。市场教给你的是如何让逻辑更完整。',
+    past:{icon:'⚖️',title:'前世：精通数学的占星家',desc:'用最严密的数学计算星象，但他比任何人都清楚：宇宙最终还是有它自己的想法。知道这一点的他，反而是最不会被占星骗到的人。'},
+    future:{icon:'🤖',title:'未来：AI量化系统的构建者',desc:'你对数据和模型的理解会随着每一次市场反馈越来越深刻。最终你会把这个理解变成一个真正有价值的系统——不只是给自己用，而是给整个行业用。'},
+    dims:{KNOW:82,ACT:72,MON:62,TOOL:88,SOC:35},
+    partner:{key:'ninja',reason:'你们都低调务实，他的执行力能给你的系统提供真实的应用场景'},
+    enemy:{key:'khunter',reason:'他在咖啡馆讲AI投资逻辑，你在看回测数据，两个世界'},
+    hook:'测了AI时代人格，我是「AI量化玩家 THE QUANT PLAYER」——用AI把市场变成可以计算的系统📈 你是哪种？',
+  },
+  effpro:{
+    art:'effpro',emoji:'🤖',name:'AI效率达人',en:'THE EFFICIENCY PRO',
+    tag:'悄悄用AI把工作效率提升了3倍，同事不知道',
+    desc:'你用AI处理工作的80%——PPT、周报、邮件、会议纪要全部有AI协助。你的工作质量比以前好，交付速度比以前快。你不张扬，不卖课，你只是<strong>在职场里建立了一个别人看不见的竞争优势</strong>。这其实是很高级的策略。',
+    sting:'你节省下来的时间，值得用在比"继续开会"更有价值的事情上。',
+    past:{icon:'📜',title:'前世：书记官',desc:'别人口述，他用最快的速度记录。别人以为他只是在抄写，但他早就把所有格式和模板都摸透了，每次都比别人快一倍。'},
+    future:{icon:'🌱',title:'未来：AI效率转型的先驱',desc:'你对AI工具的熟练程度，比大多数自称"AI专家"的人都更真实。总有一天你会把这种能力系统化，变成帮助整个组织转型的力量。'},
+    dims:{KNOW:70,ACT:75,MON:40,TOOL:80,SOC:45},
+    partner:{key:'ninja',reason:'你们都低调，都在用AI，一起组队效率无敌'},
+    enemy:{key:'firstmover',reason:'他在全公司推广AI工具，可能让你的秘密优势失效'},
+    hook:'测了AI时代人格，我是「AI效率达人 THE EFFICIENCY PRO」——悄悄用AI把工作效率提升了3倍，同事不知道😄 你是哪种？',
+  },
+  khunter:{
+    art:'khunter',emoji:'📚',name:'AI信息猎手',en:'THE KNOWLEDGE HUNTER',
+    tag:'认知深度超过90%的人，想法很清晰，正在积蓄行动的能量',
+    desc:'你的收藏夹是AI时代最完整的信息库。你非常了解AI的发展趋势，你看过的内容比大多数"AI专家"都多。你拥有一种真实的能力：<strong>快速识别哪些信息重要，哪些是噪音</strong>。这种信息筛选能力，在你开始行动的那天会发挥巨大价值。',
+    sting:'你积累的认知不会消失。你等待的那个"完美时机"，其实已经到了很多次了。',
+    past:{icon:'📖',title:'前世：图书馆总馆长',desc:'管理着这个时代最完整的知识库，知道每一本书的位置和价值。他比任何人都更清楚知识的边界在哪里。'},
+    future:{icon:'✨',title:'未来：某天突然开窍的人',desc:'你积累的信息不是白费的。某一天你会找到那个"原来是这样"的连接点，然后你会比从零开始的人快得多。那天可能就是明天。'},
+    dims:{KNOW:72,ACT:18,MON:28,TOOL:22,SOC:38},
+    partner:{key:'ninja',reason:'他可以给你示范"怎么直接开始"，这是你现在最需要的'},
+    enemy:{key:'firstmover',reason:'他比你少想了很多，但他已经在赚钱了——这让你又羡慕又理解'},
+    hook:'测了AI时代人格，我是「AI信息猎手 THE KNOWLEDGE HUNTER」——对AI的了解超过90%的人，正在积蓄行动的能量📚 你是哪种？',
+  },
+  dreamer:{
+    art:'dreamer',emoji:'💸',name:'AI追梦人',en:'THE DREAM CHASER',
+    tag:'一直在找方向，每一次尝试都让你离答案更近',
+    desc:'你尝试了很多方向，有些没成功，但你从来没有放弃寻找。你不是没有行动力，你是<strong>把行动力用在了探索上而不是守成上</strong>。这种敢于试错的勇气，在找到正确方向的那天，会变成你最大的优势。',
+    sting:'你的每一次尝试都在排除一个错误答案——这不是失败，这是最快的方式找到正确答案。',
+    past:{icon:'🌍',title:'前世：走遍四方的寻宝人',desc:'地图上标满了去过的地方，每一处都有收获，只是还没找到那个真正的宝藏。但他比任何人都更了解这片土地，这本身就是无价的财富。'},
+    future:{icon:'🏆',title:'未来：找到方向后的一鸣惊人',desc:'你积累的所有尝试，在找到正确方向的那天会全部变成燃料。你不是走了弯路，你是在用最快的方式排除错误答案。那天不会太远。'},
+    dims:{KNOW:45,ACT:55,MON:42,TOOL:40,SOC:55},
+    partner:{key:'firstmover',reason:'他已经找到了路，你愿意行动——这是最好的组合'},
+    enemy:{key:'khunter',reason:'你们都还没找到方向，但你在做，他在看'},
+    hook:'测了AI时代人格，我是「AI追梦人 THE DREAM CHASER」——一直在找方向，每一次尝试都让你离答案更近💪 你是哪种？',
+  },
+  firstmover:{
+    art:'firstmover',emoji:'📣',name:'AI变现先行者',en:'THE FIRST MOVER',
+    tag:'第一批靠AI真正赚到钱的人',
+    desc:'你是第一批真正用AI赚到钱的人。方式不一定最优雅，但你有别人没有的东西：你真的做了，而不是在想。你的收入是真实的，你的经验是真实的。<strong>你比99%的人更早完成了从0到1的跨越</strong>。在一个大多数人还在观望的时代，这需要被承认。',
+    sting:'你已经完成了最难的一步。现在需要做的是把先发优势转化成持续的能力积累。',
+    past:{icon:'⚗️',title:'前世：第一批用火的人',desc:'别人还在问"这个东西安全吗"，他已经在用火烤肉了。他可能被烫过几次，但他吃到了熟肉。'},
+    future:{icon:'🌱',title:'未来：从先行者到行业标准制定者',desc:'你最终会从"第一个赚到钱的人"升级为"定义这个行业玩法的人"。当你的经验积累到足够深度，你会发现自己已经站在了别人仰望的位置。'},
+    dims:{KNOW:62,ACT:92,MON:95,TOOL:55,SOC:72},
+    partner:{key:'creator',reason:'你负责变现，他负责内容和流量，天然分工'},
+    enemy:{key:'ninja',reason:'他不买你的课，因为他不需要——这其实是最好的认可'},
+    hook:'测了AI时代人格，我是「AI变现先行者 THE FIRST MOVER」——第一批靠AI真正赚到钱的人💰 你是哪种？',
+  },
+  overseas:{
+    art:'overseas',emoji:'🌍',name:'AI出海玩家',en:'THE DOLLAR HUNTER',
+    tag:'用AI做独立站，朋友圈全是Monthly Revenue截图',
+    desc:'你用AI生成选品文案、SEO文章、产品图，整个流程几乎全自动化。你的Stripe收款截图是你最常发的内容。你确实在做，确实在赚，<strong>比大多数人更早意识到AI+出海是这个时代最确定的机会之一</strong>。',
+    sting:'你的收入截图里，利润率和可扩展性是下一步最值得关注的——从赚到钱到建立壁垒，这是下一个跨越。',
+    past:{icon:'⛵',title:'前世：丝绸之路商人',desc:'不怕路途遥远，不怕语言不通，只要能换到更值钱的东西，什么都值得。别人觉得他在冒险，他觉得自己只是比别人更早发现了差价的价值。'},
+    future:{icon:'🌐',title:'未来：跨境AI产品公司创始人',desc:'你会从卖货升级到卖产品，从一个人的独立站到一个有团队的跨境公司。你对海外市场的理解和AI工具的掌握是真正的竞争壁垒。'},
+    dims:{KNOW:80,ACT:90,MON:92,TOOL:85,SOC:68},
+    partner:{key:'ninja',reason:'他的技术深度配上你的商业嗅觉，无敌组合'},
+    enemy:{key:'khunter',reason:'他在说海外市场有多大，你已经在收美元了'},
+    hook:'测了AI时代人格，我是「AI出海玩家 THE DOLLAR HUNTER」——用AI做独立站，朋友圈全是Monthly Revenue截图😄 你是哪种？',
+  },
+  silver:{
+    art:'silver',emoji:'👩',name:'AI银发创作者',en:'THE SILVER CREATOR',
+    tag:'比年轻人更懂用户，用AI做出了让人佩服的内容',
+    desc:'你用即梦做AI写真，用ChatGPT写养生内容，你的粉丝都是同龄人，信任你，买单爽快。年轻人在研究AI架构的时候，你已经<strong>用最简单的工具服务了最愿意付钱的人群</strong>。你证明了一件事：AI时代最值钱的不是技术能力，是对用户的深度理解。',
+    sting:'你服务的用户群体被大多数年轻创业者忽视了——这恰恰是你最大的机会所在。',
+    past:{icon:'👑',title:'前世：最懂人心的老板娘',desc:'不懂什么商业模式，但知道每个常客喜欢什么，什么时候该打折，什么时候该涨价。街坊邻居都信任她，因为她真的在乎他们。'},
+    future:{icon:'🌸',title:'未来：中老年AI内容第一品牌',desc:'你服务的用户群体有钱有时间有信任感，而且被大多数年轻创业者忽视。你会成为连接AI技术和这个被忽视的巨大市场的关键人物。'},
+    dims:{KNOW:62,ACT:85,MON:85,TOOL:65,SOC:80},
+    partner:{key:'creator',reason:'你懂用户需求，他懂AI出图，合作做内容变现'},
+    enemy:{key:'khunter',reason:'他说你做的"不够体系化"，但你的收入比他多'},
+    hook:'测了AI时代人格，我是「AI银发创作者 THE SILVER CREATOR」——比年轻人更懂用户，用AI做出了让人佩服的内容💪 你是哪种？',
+  },
+  vet:{
+    art:'vet',emoji:'💎',name:'AI行业老兵',en:'THE INDUSTRY VET',
+    tag:'用AI把多年的行业积累变成了新的竞争优势',
+    desc:'你在某个行业深耕多年，你的人脉、经验、对行业的理解是真实的壁垒。你用AI把这些积累放大了——让你的专业服务更快、更好、覆盖更广。你拥有<strong>AI时代最难复制的东西：真实的行业深度</strong>。任何人都可以用AI，但不是任何人都有你的行业理解。',
+    sting:'你的AI能力是护城河的放大器，不是护城河本身。你的护城河是那些年的积累——这是任何人都买不到的。',
+    past:{icon:'⚔️',title:'前世：百战老将',desc:'立过赫赫战功，手下的将士愿意跟他走，不是因为他最勇猛，而是因为他最可靠，知道什么时候该打，什么时候该退。'},
+    future:{icon:'🏗️',title:'未来：用积累真正做出一件大事',desc:'你有的是别人花10年也积累不来的资源。一旦你把这些用在创造新事物上，你会做出让人真正佩服的东西——不是因为你懂AI，而是因为你懂这个行业。'},
+    dims:{KNOW:85,ACT:60,MON:80,TOOL:75,SOC:78},
+    partner:{key:'builder',reason:'你有行业深度，他有执行力，一起把产品做出来'},
+    enemy:{key:'ninja',reason:'他没有你的背书，但他在做你在说的事——你们其实是互相欣赏的'},
+    hook:'测了AI时代人格，我是「AI行业老兵 THE INDUSTRY VET」——用AI把多年的行业积累变成了新的竞争优势💎 你是哪种？',
+  },
+  indie:{
+    art:'indie',emoji:'🎮',name:'AI独立开发者',en:'THE INDIE MAKER',
+    tag:'做了20个工具，每一个都能真正解决问题',
+    desc:'你给自己和身边的人做了AI日记、AI穿搭助手、AI取名器……每一个都很好用，解决了真实的问题。你的技术能力是真实的，你对"做出能用的东西"的执念是真实的。你缺的只是把<strong>"我做了一个好用的东西"变成"别人也在用它"</strong>这一步。',
+    sting:'你做的那些工具里，至少有一个是别人愿意付钱用的。发布它，让别人来告诉你是哪个。',
+    past:{icon:'🔭',title:'前世：独自磨镜片的天文学家',desc:'磨出了当时最精准的望远镜，但从不展示，因为总觉得还可以再精准一点。后来有人用更粗糙的望远镜发现了新星，因为他把望远镜指向了天空而不是工作台。'},
+    future:{icon:'🌟',title:'未来：下一个独立开发者爆款',desc:'你的20个工具里，至少有1个是别人真正需要的。你需要的不是更多技术，是鼓起勇气发布那个还不够完美的版本。独立开发者最大的转折往往来自一个你以为没人会用的东西突然爆了。'},
+    dims:{KNOW:78,ACT:72,MON:22,TOOL:88,SOC:28},
+    partner:{key:'firstmover',reason:'他能帮你把工具包装成产品卖出去——你有货，他有渠道'},
+    enemy:{key:'dreamer',reason:'他做了工具但不发布，他花钱买了类似的工具，你觉得可惜'},
+    hook:'测了AI时代人格，我是「AI独立开发者 THE INDIE MAKER」——做了20个工具，每一个都能真正解决问题🎮 你是哪种？',
+  },
+  newcomer:{
+    art:'newcomer',emoji:'👶',name:'AI新生代',en:'THE NEWCOMER',
+    tag:'刚开始，但这恰恰是你最大的优势',
+    desc:'你刚开始接触AI，还在摸索哪些工具适合自己。这其实没什么问题——<strong>每个AI忍者都有过这个阶段</strong>，区别只是有人用了更长时间，有人刚开始。你没有路径依赖，没有错误习惯，可以直接从最好的工具和最新的方法开始学。这是真正的优势。',
+    sting:'你现在入场不算晚——AI时代才刚刚开始，大多数机会还没有出现。',
+    past:{icon:'🌱',title:'前世：刚种下的种子',desc:'什么都没有，但什么都有可能。土壤是好的，种子是完整的，只需要水和时间。种子不需要担心自己比树晚出生。'},
+    future:{icon:'🌳',title:'未来：两年后你会让人惊讶',desc:'没有包袱，没有错误的路径依赖——这是你最大的优势。两年后你回看今天，会笑着说"那时候的我什么都不知道，但我还是做到了"。'},
+    dims:{KNOW:15,ACT:25,MON:18,TOOL:12,SOC:30},
+    partner:{key:'builder',reason:'他跟你一样是从零开始的，但他愿意帮你少走弯路'},
+    enemy:{key:'firstmover',reason:'他的课正在等你——先免费学三个月，再决定要不要付费'},
+    hook:'测了AI时代人格，我是「AI新生代 THE NEWCOMER」——刚开始，但这恰恰是最大的优势😄 你是哪种？',
+  },
+  boss:{
+    art:'boss',emoji:'👴',name:'AI转型老板',en:'THE BOLD BOSS',
+    tag:'愿意为AI转型下注，这本身就是最稀缺的能力',
+    desc:'你传统行业做得不错，你愿意花真金白银拥抱AI——这本身就是很稀缺的判断力。大多数同行还在观望，你已经在行动了。你现在最需要的不是更多决心，而是<strong>找到真正懂AI又懂你行业的人</strong>，帮你把这些投入转化成真正的竞争优势。',
+    sting:'你的勇气比99%的同行强。下一步是找到对的人和对的工具，让这个勇气产生真正的回报。',
+    past:{icon:'🏭',title:'前世：第一个买传真机的老板',desc:'别人都说传真机是噱头，他花了大价钱买了一台。一年后，所有人都在用传真机。他只是太早了一点，而且买贵了。但他的方向是对的。'},
+    future:{icon:'🦁',title:'未来：传统行业AI化的领跑者',desc:'你有别人没有的东西：真实的行业积累、真实的客户关系、真实的现金流。一旦你找到真正懂AI的人帮你把这些和AI连接起来，你会比那些从零开始的AI创业者快很多。'},
+    dims:{KNOW:32,ACT:68,MON:75,TOOL:28,SOC:72},
+    partner:{key:'ninja',reason:'他懂AI，你懂行业，互相补足对方最缺的那一块'},
+    enemy:{key:'khunter',reason:'他跟你讲了很多RAG和MCP，你听不懂，他也帮不了你'},
+    hook:'测了AI时代人格，我是「AI转型老板 THE BOLD BOSS」——愿意为AI转型下注，这本身就是最稀缺的能力💪 你是哪种？',
+  },
+  proenhancer:{
+    art:'proenhancer',emoji:'👨‍⚕️',name:'AI职业赋能者',en:'THE PRO ENHANCER',
+    tag:'用AI把专业服务提升到了新的维度',
+    desc:'你是医生、律师、教师、会计或其他专业人士，你用AI把自己的专业服务做得更快、更好、覆盖更广。你不是在"做AI"，你是在<strong>用AI把多年的专业积累放大</strong>。这是AI时代最被低估的路径之一——比任何人都更了解某个专业领域，然后用AI把这个理解变成更大的价值。',
+    sting:'你的专业背景是你最大的护城河，AI是让这个护城河更宽更深的工具。',
+    past:{icon:'🏺',title:'前世：最受信任的御医',desc:'不是最博学的，但是最懂病人的。他知道什么时候该用最新的药方，什么时候该用最传统的方法。病人信任他，不是因为他懂最多，而是因为他真的在乎。'},
+    future:{icon:'🌟',title:'未来：AI时代的专业服务标杆',desc:'你会成为某个专业领域里第一个真正把AI用到极致的人。当同行还在担心AI会不会取代他们，你已经用AI把自己变成了整个领域里最有价值的那个人。'},
+    dims:{KNOW:75,ACT:78,MON:68,TOOL:72,SOC:65},
+    partner:{key:'builder',reason:'你提供专业深度，他提供技术实现，一起做垂直AI产品'},
+    enemy:{key:'khunter',reason:'他也是专业人士，但他在收藏AI教程，你已经在用AI帮客户了'},
+    hook:'测了AI时代人格，我是「AI职业赋能者 THE PRO ENHANCER」——用AI把专业服务提升到了新的维度👨‍⚕️ 你是哪种？',
+  },
+  connector:{
+    art:'connector',emoji:'🤝',name:'AI连接者',en:'THE CONNECTOR',
+    tag:'你的人脉是AI时代最被低估的资产',
+    desc:'你认识AI圈里的很多人，你知道谁需要什么，谁能提供什么。你的价值不是做出AI产品，而是<strong>把对的人连接在一起，让好事发生</strong>。在一个大家都在闷头做事的时代，你是那个让整个生态运转得更顺畅的人。这种能力在AI时代的价值远超大多数人的想象。',
+    sting:'你连接的每一个人背后都有一个可能性。你现在需要的是把这种连接系统化，让它产生可持续的价值。',
+    past:{icon:'🌉',title:'前世：丝绸之路上的驿站老板',desc:'东来西往的商人都在他这里歇脚，他认识所有人，知道谁有什么货，谁需要什么。他不是最有钱的商人，但他是整条路上最不可缺少的人。'},
+    future:{icon:'🕸️',title:'未来：AI生态的关键节点',desc:'你的人脉网络在AI时代会变得越来越有价值。当你把这种连接能力系统化，你会成为这个生态里那个让好事发生的人——而好事总是会记得是谁促成了它。'},
+    dims:{KNOW:60,ACT:72,MON:68,TOOL:45,SOC:95},
+    partner:{key:'firstmover',reason:'你有人脉，他有产品，合作是最自然的事'},
+    enemy:{key:'indie',reason:'他做了好东西但不会推广，你能帮他——如果他愿意让你帮的话'},
+    hook:'测了AI时代人格，我是「AI连接者 THE CONNECTOR」——你的人脉是AI时代最被低估的资产🤝 你是哪种？',
+  },
+  studentace:{
+    art:'studentace',emoji:'🎓',name:'AI学生卷王',en:'THE STUDENT ACE',
+    tag:'用AI把学业效率提升了10倍，同学不知道秘密',
+    desc:'你用AI写论文提纲、准备考试、做课题研究，效率比同学高出一个量级。你已经意识到<strong>AI不只是作弊工具，而是思维的放大器</strong>——它帮你更快地理解概念、更深地思考问题、更好地表达想法。你已经比大多数人早一步进入了AI时代的学习方式。',
+    sting:'你用AI卷学业的能力，在出了校园之后会变成卷职场和卷创业的能力——这是真正的竞争优势。',
+    past:{icon:'📚',title:'前世：聪明的私塾学生',desc:'先生讲一遍他就懂了，但他不表现出来，因为他知道懂了只是开始，把懂的用出来才是真的懂。他总是在别人还在背诵的时候，悄悄开始应用。'},
+    future:{icon:'🚀',title:'未来：毕业即创业的那个人',desc:'你对AI工具的掌握程度已经超过了大多数职场人。你只需要找到一个真实的问题，你解决它的速度会让所有人惊讶。'},
+    dims:{KNOW:72,ACT:80,MON:35,TOOL:75,SOC:55},
+    partner:{key:'builder',reason:'你有学习速度，他有执行经验，一起做出来'},
+    enemy:{key:'khunter',reason:'他也是学生，但他在收藏AI工具，你已经在用了'},
+    hook:'测了AI时代人格，我是「AI学生卷王 THE STUDENT ACE」——用AI把学业效率提升了10倍，同学不知道秘密🎓 你是哪种？',
+  },
+};
+
+// ══════════════════════════════════════════════════════
+// FILTER DEFINITIONS
+// ══════════════════════════════════════════════════════
+const FILTERS=[
+  {
+    id:'age',
+    label:'▌ 你的年龄段',
+    color:'#44aaff',
+    opts:[
+      {icon:'👶',t:'18-25岁',v:'A'},
+      {icon:'💼',t:'26-35岁',v:'B'},
+      {icon:'🏢',t:'36-50岁',v:'C'},
+      {icon:'👑',t:'50岁以上',v:'D'},
+    ]
+  },
+  {
+    id:'job',
+    label:'▌ 你的职业方向',
+    color:'#44ff88',
+    opts:[
+      {icon:'📚',t:'学生/应届生',v:'student'},
+      {icon:'💼',t:'打工人（职场）',v:'worker'},
+      {icon:'🎯',t:'自由职业/副业党',v:'freelance'},
+      {icon:'🚀',t:'创业者/老板',v:'boss'},
+      {icon:'🎨',t:'创作者/内容从业者',v:'creator'},
+      {icon:'💻',t:'技术/开发',v:'tech'},
+      {icon:'🏭',t:'传统行业',v:'traditional'},
+      {icon:'📈',t:'金融/投资',v:'finance'},
+      {icon:'👨‍⚕️',t:'专业人士（医生/律师/教师等）',v:'pro'},
+    ]
+  },
+];
+
+// ══════════════════════════════════════════════════════
+// QUESTIONS
+// ══════════════════════════════════════════════════════
+const Qs=[
+  {
+    scene:'SCENE 01',
+    color:'#cc4400',
+    text:'你刷到一条视频，有人用即梦做AI写真，评论区全是"在哪做的"。你的第一个念头是……',
+    opts:[
+      {t:'这个可以收费，我来做',s:{MON:3,ACT:1}},
+      {t:'好好看，学一下怎么做',s:{MON:1,ACT:0}},
+      {t:'发给朋友，挺有意思的',s:{MON:0,SOC:1}},
+      {t:'很快就烂大街了，先观望',s:{MON:-1,ACT:-1}},
+    ]
+  },
+  {
+    scene:'SCENE 02',
+    color:'#0077aa',
+    text:'你朋友圈有人发了截图写着"Monthly Revenue: $3,847"，配文是"这个月AI独立站的收入"。你会……',
+    opts:[
+      {t:'默默研究他用的工具组合和流量渠道，自己找答案',s:{KNOW:1,MON:2,ACT:1,OVERSEAS:1}},
+      {t:'给他发私信问他具体怎么做的',s:{MON:1,SOC:2,OVERSEAS:1}},
+      {t:'点赞，心里觉得有点假，但说不定是真的',s:{MON:0}},
+      {t:'想了解，但不知道从哪里开始',s:{ACT:-1,MON:-1}},
+    ]
+  },
+  {
+    scene:'SCENE 03',
+    color:'#884400',
+    text:'你有个想做的事，已经在脑子里转了三周了。现在……',
+    opts:[
+      {t:'已经开始了，很粗糙，但在动',s:{ACT:2,EXEC:2}},
+      {t:'还在准备，条件再成熟一点',s:{ACT:0,EXEC:0}},
+      {t:'想法要沉淀，仓促开始往往死得更快',s:{ACT:-1,EXEC:-1}},
+      {t:'还在，但最近太忙了',s:{ACT:-2,EXEC:-2}},
+    ]
+  },
+  {
+    scene:'SCENE 04',
+    color:'#006644',
+    text:'如果让你用AI做一个内容账号，你最自然的方向是……',
+    opts:[
+      {t:'视觉类——AI生成图片/视频，做图文或短视频',s:{CREATE:2,TOOL:1,Q4:'A'}},
+      {t:'叙事类——AI辅助写故事/剧本/文章，内容为王',s:{CREATE:2,Q4:'B'}},
+      {t:'教程类——教别人怎么用AI工具，分享方法论',s:{CREATE:1,SOC:1,Q4:'C'}},
+      {t:'我不想做内容账号，我更想做工具或产品',s:{CREATE:-1,TOOL:2,Q4:'D'}},
+    ]
+  },
+  {
+    scene:'SCENE 05',
+    color:'#440066',
+    text:'你用AI做东西，最驱动你的是……',
+    opts:[
+      {t:'赚钱——我想找到能持续产生收入的方式',s:{MON:2,Q5:'A'}},
+      {t:'效率——我想把重复的事情自动化，省出时间',s:{ACT:1,Q5:'B'}},
+      {t:'创造——我喜欢做出以前做不到的东西',s:{TOOL:1,CREATE:1,Q5:'C'}},
+      {t:'不落伍——我不想被时代抛下',s:{KNOW:-1,Q5:'D'}},
+    ]
+  },
+  {
+    scene:'SCENE 06',
+    color:'#006688',
+    text:'你认识一个在用AI赚钱的人，他比你走得快很多。你会……',
+    opts:[
+      {t:'直接约他喝咖啡，问他具体怎么做的',s:{SOC:2,ACT:1}},
+      {t:'默默研究他的公开内容，自己摸索',s:{KNOW:1,SOC:0}},
+      {t:'想办法先给他提供价值，再建立关系',s:{SOC:3,ACT:1}},
+      {t:'羡慕一下，觉得他有他的机遇，继续做自己的',s:{SOC:-2,ACT:-1}},
+    ]
+  },
+  {
+    scene:'SCENE 07',
+    color:'#882200',
+    text:'你花了两周学会了一个AI工作流，效率提升了3倍。你会……',
+    opts:[
+      {t:'包装成服务或产品卖出去',s:{MON:3,ACT:2}},
+      {t:'写教程发小红书，积累粉丝',s:{MON:2,SOC:2,CREATE:1}},
+      {t:'用来提升自己本职工作的质量',s:{ACT:1,Q11:'A'}},
+      {t:'自己用，这是我的竞争优势',s:{TOOL:1,ACT:1}},
+    ]
+  },
+  {
+    scene:'SCENE 08',
+    color:'#004488',
+    text:'你觉得你在AI时代最大的优势是什么？',
+    opts:[
+      {t:'我的行业经验和人脉——深耕某个领域多年，知道真正的需求在哪里',s:{KNOW:2,Q8:'A'}},
+      {t:'我的技术能力——能理解和实现别人只是在谈论的东西',s:{TOOL:2,Q8:'B'}},
+      {t:'我的内容和表达能力——能把复杂的东西说清楚',s:{CREATE:2,Q8:'C'}},
+      {t:'我的执行速度——能比别人更快地测试和迭代',s:{ACT:2,Q8:'D'}},
+    ]
+  },
+  {
+    scene:'SCENE 09',
+    color:'#664400',
+    text:'你按照教程搭了个AI工具，结果跑不起来，报错看不懂。你会……',
+    opts:[
+      {t:'把报错截图丢给Claude，让它帮我debug，然后继续',s:{ACT:2,TOOL:1,EXEC:2}},
+      {t:'去搜报错信息，自己慢慢啃',s:{ACT:1,TOOL:1,EXEC:1}},
+      {t:'先放一放，等有时间再研究',s:{ACT:-1,EXEC:-1}},
+      {t:'这个项目可能不适合我，换一个方向试试',s:{ACT:-2,EXEC:-2}},
+    ]
+  },
+  {
+    scene:'SCENE 10',
+    color:'#005533',
+    text:'有人说"AI时代最好的机会在海外，赚美元比赚人民币更有确定性"。你会……',
+    opts:[
+      {t:'深度认同，我已经在做或者在认真研究怎么做',s:{MON:2,ACT:1,OVERSEAS:2}},
+      {t:'有道理，但我不知道从哪里切入',s:{MON:1,OVERSEAS:1}},
+      {t:'国内机会也很多，不一定要出海',s:{OVERSEAS:-1}},
+      {t:'语言和文化差异太大，不适合我',s:{OVERSEAS:-2}},
+    ]
+  },
+  {
+    scene:'SCENE 11',
+    color:'#003366',
+    text:'你的专业背景（工作经验/学历/技能）和AI结合，你觉得最自然的方式是……',
+    opts:[
+      {t:'用AI提升我在本职领域的专业服务质量，让客户/老板更满意',s:{ACT:1,KNOW:1,Q11:'A'}},
+      {t:'把我的专业知识做成内容或课程，用AI提高生产效率',s:{MON:2,CREATE:1,Q11:'B'}},
+      {t:'用AI做一个解决本行业痛点的产品或工具',s:{TOOL:2,MON:2,Q11:'C'}},
+      {t:'我的专业背景和AI关系不大，我想从头学一个新方向',s:{Q11:'D'}},
+    ]
+  },
+  {
+    scene:'SCENE 12',
+    color:'#440044',
+    text:'群里有人说"NeuralFlow Agent比OpenClaw强多了，架构完全不一样"。你会……',
+    opts:[
+      {t:'先搜一下NeuralFlow Agent是什么——因为我没听过，不确定它是否真实存在',s:{KNOW:3,DEEP:3}},
+      {t:'问他具体强在哪里，让他解释',s:{KNOW:1,DEEP:1}},
+      {t:'先存个印象，有空再研究',s:{KNOW:0,DEEP:-1}},
+      {t:'感觉说得挺专业的，记下来',s:{KNOW:-1,DEEP:-2}},
+    ]
+  },
+  {
+    scene:'SCENE 13',
+    color:'#002255',
+    text:'你分得清OpenClaw和Hermes Agent的核心区别吗？',
+    opts:[
+      {t:'分得清——OpenClaw控制平面优先、人工写skills；Hermes自我改进循环、自动生成skills',s:{KNOW:3,DEEP:2}},
+      {t:'都用过，但说不清本质区别',s:{KNOW:1,TOOL:1,DEEP:0}},
+      {t:'知道OpenClaw，Hermes Agent没听过',s:{KNOW:0,DEEP:-1}},
+      {t:'两个都没听过',s:{KNOW:-2,DEEP:-2}},
+    ]
+  },
+  {
+    scene:'SCENE 14',
+    color:'#220044',
+    text:'群里有人说"我昨天把OpenClaw接上微信了，自动回消息太爽了"。你的反应是……',
+    opts:[
+      {t:'我上个月就在用了，给他补充了几个更好用的配置',s:{KNOW:2,TOOL:2,ACT:1}},
+      {t:'赶紧问他怎么弄的，当天就去搭',s:{KNOW:1,ACT:2,TOOL:1}},
+      {t:'收藏了这条消息，找机会研究一下',s:{ACT:-1,KNOW:0}},
+      {t:'这是什么东西？搜了一下要装很多依赖，先放着',s:{KNOW:-1,ACT:-2}},
+    ]
+  },
+  {
+    scene:'SCENE 15',
+    color:'#330000',
+    text:'说实话，你现在最像哪个状态？',
+    opts:[
+      {t:'已经在用AI做事赚钱，工具是手段，结果是目的',s:{ACT:2,MON:2,EXEC:2}},
+      {t:'在认真学，方向感觉对，但还没有真实产出',s:{ACT:1,MON:0,EXEC:0}},
+      {t:'知道AI重要，但还没找到自己的切入点',s:{ACT:-1,MON:-1,EXEC:-1}},
+      {t:'坦白说，我更多是在关注AI，而不是在用AI',s:{ACT:-2,MON:-2,EXEC:-2}},
+    ]
+  },
+];
+
+// ══════════════════════════════════════════════════════
+// SCORING ENGINE
+// ══════════════════════════════════════════════════════
+function getType(sc, age, job){
+  const know=sc.KNOW||0, act=sc.ACT||0, mon=sc.MON||0,
+        tool=sc.TOOL||0, soc=sc.SOC||0, create=sc.CREATE||0,
+        deep=sc.DEEP||0, exec=sc.EXEC||0, overseas=sc.OVERSEAS||0;
+
+  const q4=sc.Q4||'', q5=sc.Q5||'', q8=sc.Q8||'', q11=sc.Q11||'';
+
+  const totalKnow=know+deep;
+  const totalAct=act+exec;
+
+  // ── Priority 1: Student ──
+  if(job==='student'){
+    if(totalKnow>=4&&totalAct>=4) return 'studentace';
+    return 'newcomer';
+  }
+
+  // ── Priority 2: Age/Job strong locks ──
+  if(job==='traditional'&&totalAct>=2) return 'boss';
+  if((age==='C'||age==='D')&&job==='boss'&&totalKnow<=4&&totalAct>=2) return 'boss';
+  if(job==='pro'&&totalAct>=2) return 'proenhancer';
+
+  // ── Priority 3: Ninja — high know + high act + low social ──
+  if(totalKnow>=7&&totalAct>=5&&soc<=1) return 'ninja';
+  if(totalKnow>=9&&totalAct>=3) return 'ninja';
+
+  // ── Priority 4: Overseas ──
+  if(overseas>=3&&mon>=3&&totalAct>=3) return 'overseas';
+
+  // ── Priority 5: Silver ──
+  if((age==='C'||age==='D')&&(job==='creator'||create>=3)&&mon>=2&&totalAct>=2) return 'silver';
+
+  // ── Priority 6: Quant ──
+  if(totalKnow>=5&&tool>=4&&q5!=='A'&&q8==='B'&&overseas<=0) return 'quant';
+  if((job==='finance')&&totalKnow>=4&&tool>=3) return 'quant';
+
+  // ── Priority 7: Connector ──
+  if(soc>=4&&mon>=3&&create>=2) return 'connector';
+  if(soc>=3&&q8==='A'&&mon>=3&&totalAct>=3) return 'connector';
+
+  // ── Priority 8: Job-specific ──
+  if(job==='tech'){
+    if(totalKnow>=6&&totalAct>=5&&mon>=2) return 'ninja';
+    if(tool>=4&&mon<=1&&q5==='C') return 'indie';
+    if(totalAct>=4&&tool>=2&&mon>=2) return 'builder';
+    if(tool>=3&&mon<=2) return 'indie';
+    return 'builder';
+  }
+
+  if(job==='creator'){
+    if(totalAct>=4&&mon>=3) return 'creator';
+    if(soc>=3&&mon>=3) return 'firstmover';
+    if(totalAct>=3) return 'creator';
+    return 'khunter';
+  }
+
+  if(job==='freelance'){
+    if(mon>=5&&totalAct>=4) return 'firstmover';
+    if(overseas>=2&&mon>=3&&totalAct>=3) return 'overseas';
+    if(totalAct>=3&&mon>=2) return 'dreamer';
+    return 'khunter';
+  }
+
+  if(job==='boss'){
+    if(totalKnow>=5&&totalAct>=3&&q8==='A') return 'vet';
+    if(totalKnow>=4&&totalAct<=2) return 'khunter';
+    if(totalAct>=3) return 'vet';
+    return 'khunter';
+  }
+
+  if(job==='worker'){
+    if(totalKnow>=6&&totalAct>=5&&soc<=1) return 'ninja';
+    if(totalAct>=3&&mon<=2) return 'effpro';
+    if(totalKnow>=4&&totalAct<=2) return 'khunter';
+    return 'effpro';
+  }
+
+  // ── Priority 9: Cross-job ──
+  if(mon>=5&&totalAct>=4) return 'firstmover';
+  if(overseas>=2&&mon>=3&&totalAct>=2) return 'overseas';
+  if(totalKnow>=6&&totalAct>=5) return 'ninja';
+  if(create>=3&&totalAct>=3) return 'creator';
+  if(totalAct>=4&&tool>=2&&q4==='D') return 'builder';
+  if(tool>=3&&mon<=1&&totalAct>=2) return 'indie';
+  if(totalKnow>=4&&totalAct<=1) return 'khunter';
+  if(totalAct>=3&&mon<=2&&q5==='B') return 'effpro';
+  if(totalAct>=2&&mon>=2&&mon<=4) return 'dreamer';
+  if(totalAct<=-1||totalAct<=1&&mon<=1) return 'khunter';
+  if(totalKnow<=-2&&totalAct<=-2) return 'newcomer';
+
+  return 'dreamer';
+}
+
+// ══════════════════════════════════════════════════════
+// DIM META
+// ══════════════════════════════════════════════════════
+const DIM_META=[
+  {key:'KNOW',label:'AI认知深度',color:'#44aaff'},
+  {key:'ACT', label:'行动力',    color:'#44ff88'},
+  {key:'MON', label:'商业嗅觉',  color:'#ffe066'},
+  {key:'TOOL',label:'工具深度',  color:'#ff4466'},
+  {key:'SOC', label:'社交资本',  color:'#cc44ff'},
+];
+const DIM_CMT={
+  KNOW:{hi:'你真的懂——不只是会说名词',    mid:'入门水平，有认知盲区',      lo:'你知道AI存在就够了'},
+  ACT: {hi:'你在做，不管对不对先动起来',   mid:'偶尔行动，缺少系统性',      lo:'想的比做的多太多了'},
+  MON: {hi:'你天然把一切折算成商业价值',   mid:'有变现意识但不是第一反应',  lo:'你做事不为钱，但钱也不来'},
+  TOOL:{hi:'AI已经是你身体的一部分了',    mid:'会用，但没深度集成',         lo:'AI对你来说还是个传说'},
+  SOC: {hi:'你的人脉是真实的生产力',      mid:'有圈子，但还没系统化',       lo:'你更喜欢独自作战'},
+};
+
+// ══════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════
+let scores={}, filterVals={}, cur=0, filterStep=0, sel=null, inFilter=true;
+
+function startQuiz(){
+  scores={}; filterVals={}; cur=0; filterStep=0; sel=null; inFilter=true;
+  show('s-quiz');
+  renderFilter();
+}
+
+function show(id){
+  ['s-start','s-quiz','s-result'].forEach(s=>document.getElementById(s).classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── FILTER RENDER ──
+function renderFilter(){
+  const f=FILTERS[filterStep];
+  document.getElementById('prog').style.width='0%';
+  document.getElementById('qnum').textContent=(filterStep+1)+'/2 定位';
+  const sb=document.getElementById('scene-bar');
+  sb.style.background=f.color;
+  document.getElementById('q-scene').textContent='CHARACTER SETUP · STEP '+(filterStep+1);
+  document.getElementById('filter-area').style.display='block';
+  document.getElementById('q-area').style.display='none';
+  sel=null;
+  document.getElementById('btn-next').classList.remove('show');
+
+  document.getElementById('filter-area').innerHTML=`
+    <div class="filter-wrap" style="border-color:${f.color}">
+      <div class="filter-label" style="color:${f.color}">${f.label}</div>
+      <div class="filter-opts" id="fopts"></div>
+    </div>`;
+
+  const fopts=document.getElementById('fopts');
+  f.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='fopt';
+    btn.innerHTML=`<span class="fopt-icon">${o.icon}</span><span>${o.t}</span>`;
+    btn.onclick=()=>pickFilter(btn,o.v,f.color);
+    fopts.appendChild(btn);
+  });
+}
+
+function pickFilter(btn,v,color){
+  document.querySelectorAll('.fopt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel'); sel=v;
+  document.getElementById('btn-next').classList.add('show');
+}
+
+function nextStep(){
+  if(sel===null) return;
+  if(inFilter){
+    filterVals[FILTERS[filterStep].id]=sel;
+    filterStep++;
+    if(filterStep<FILTERS.length){
+      sel=null; renderFilter();
+    } else {
+      inFilter=false;
+      sel=null;
+      document.getElementById('filter-area').style.display='none';
+      document.getElementById('q-area').style.display='block';
+      renderQ();
+    }
+    return;
+  }
+  // quiz mode
+  const s=Qs[cur].opts[sel].s;
+  Object.entries(s).forEach(([k,v])=>{
+    if(typeof v==='number') scores[k]=(scores[k]||0)+v;
+    else scores[k]=v; // string signals like Q4, Q5 etc
+  });
+  cur++;
+  if(cur>=Qs.length){ showResult(); return; }
+  document.getElementById('s-quiz').classList.remove('active');
+  setTimeout(()=>{ document.getElementById('s-quiz').classList.add('active'); renderQ(); },80);
+}
+
+function renderQ(){
+  const q=Qs[cur];
+  const total=Qs.length;
+  document.getElementById('qnum').textContent=(cur+1)+'/'+total;
+  document.getElementById('prog').style.width=((cur/total)*100)+'%';
+  const sb=document.getElementById('scene-bar');
+  sb.style.background=q.color||'#cc2244';
+  document.getElementById('q-scene').textContent=q.scene;
+  document.getElementById('q-text').textContent=q.text;
+  const el=document.getElementById('opts');
+  el.innerHTML=''; sel=null;
+  document.getElementById('btn-next').classList.remove('show');
+  ['A','B','C','D'].forEach((k,i)=>{
+    if(!q.opts[i]) return;
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.innerHTML=`<span class="opt-k">${k}.</span><span>${q.opts[i].t}</span>`;
+    btn.onclick=()=>pick(btn,i);
+    el.appendChild(btn);
+  });
+}
+
+function pick(btn,i){
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  btn.classList.add('sel'); sel=i;
+  document.getElementById('btn-next').classList.add('show');
+}
+
+function showResult(){
+  const age=filterVals.age||'B';
+  const job=filterVals.job||'worker';
+  const key=getType(scores,age,job);
+  const r=TYPES[key]||TYPES['dreamer'];
+
+  document.getElementById('r-char').innerHTML=ARTS[r.art]||ARTS['newcomer'];
+  document.getElementById('r-badge').textContent='LV.99 · '+r.name;
+  document.getElementById('r-name').textContent=r.name;
+  document.getElementById('r-en').textContent=r.en;
+  document.getElementById('r-tag').textContent=r.tag;
+
+  document.getElementById('r-dims').innerHTML=DIM_META.map(d=>{
+    const pct=r.dims[d.key]||50;
+    const cmt=pct>=65?DIM_CMT[d.key].hi:pct>=38?DIM_CMT[d.key].mid:DIM_CMT[d.key].lo;
+    return`<div>
+      <div class="dim-hd"><span class="dim-lbl">${d.label}</span><span class="dim-sc" style="color:${d.color}">${pct}</span></div>
+      <div class="dim-track"><div class="dim-fill" style="width:0%;background:${d.color}" data-w="${pct}"></div></div>
+      <div class="dim-cmt">${cmt}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('r-desc').innerHTML=r.desc;
+  document.getElementById('r-sting').textContent='💡 '+r.sting;
+
+  document.getElementById('r-pf').innerHTML=`
+    <div class="pf-card past">
+      <div class="pf-lbl past">▌ 你的前世</div>
+      <span class="pf-icon">${r.past.icon}</span>
+      <div class="pf-title">${r.past.title}</div>
+      <div class="pf-desc">${r.past.desc}</div>
+    </div>
+    <div class="pf-card future">
+      <div class="pf-lbl future">▌ 未来发展</div>
+      <span class="pf-icon">${r.future.icon}</span>
+      <div class="pf-title">${r.future.title}</div>
+      <div class="pf-desc">${r.future.desc}</div>
+    </div>`;
+
+  const pt=TYPES[r.partner.key],en=TYPES[r.enemy.key];
+  document.getElementById('r-pe').innerHTML=`
+    <div class="pe-card partner">
+      <div class="pe-lbl partner">▌ 最佳创业伙伴</div>
+      <span class="pe-icon">${pt?pt.emoji:'🤝'}</span>
+      <div class="pe-name">${TYPE_SHORT[r.partner.key]||r.partner.key}</div>
+      <div class="pe-en">${pt?pt.en:''}</div>
+      <div class="pe-why">${r.partner.reason}</div>
+    </div>
+    <div class="pe-card enemy">
+      <div class="pe-lbl enemy">▌ 最讨厌的人</div>
+      <span class="pe-icon">${en?en.emoji:'💢'}</span>
+      <div class="pe-name">${TYPE_SHORT[r.enemy.key]||r.enemy.key}</div>
+      <div class="pe-en">${en?en.en:''}</div>
+      <div class="pe-why">${r.enemy.reason}</div>
+    </div>`;
+
+  document.getElementById('s-name').textContent=r.emoji+' '+r.name;
+  document.getElementById('s-en').textContent=r.en;
+  document.getElementById('s-hook').textContent=r.hook;
+  window._shareText=r.hook+'\n\n测试链接：whoismyai.cn';
+
+  show('s-result');
+  setTimeout(()=>{
+    document.querySelectorAll('.dim-fill').forEach(el=>{
+      el.style.transition='width .9s steps(20)';
+      el.style.width=el.dataset.w+'%';
+    });
+  },400);
+}
+
+function doCopy(){
+  navigator.clipboard.writeText(window._shareText||'').then(()=>{
+    const b=document.querySelector('.btn-copy');
+    b.textContent='✅ COPIED!';
+    setTimeout(()=>b.textContent='复制分享文案 📋',2000);
+  }).catch(()=>alert(window._shareText));
+}
+
+function reset(){
+  scores={}; filterVals={}; cur=0; filterStep=0; sel=null; inFilter=true;
+  show('s-start');
+}
+</script>
+</body>
+</html>
