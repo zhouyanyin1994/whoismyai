@@ -720,7 +720,7 @@ const TYPES={
   },
 };
 
-// ══════════════════════════════════════════════════════
+// ═══════════════════════════════════��══════════════════
 // FILTER DEFINITIONS
 // ══════════════════════════════════════════════════════
 const FILTERS=[
@@ -782,7 +782,7 @@ const Qs=[
   {
     scene:'SCENE 03',
     color:'#884400',
-    text:'你有个想做的事，已经在脑子里转了三周了。现在……',
+    text:'你有个想做的事，已经在脑子里转了三周了。现在…��',
     opts:[
       {t:'已经开始了，很粗糙，但在动',s:{ACT:2,EXEC:2}},
       {t:'还在准备，条件再成熟一点',s:{ACT:0,EXEC:0}},
@@ -793,7 +793,7 @@ const Qs=[
   {
     scene:'SCENE 04',
     color:'#006644',
-    text:'如果让你用AI做一个内容账号，你最自然的方向是……',
+    text:'如果让你用AI做一个内容账号，你最���然的方向是……',
     opts:[
       {t:'视觉类——AI生成图片/视频，做图文或短视频',s:{CREATE:2,TOOL:1,Q4:'A'}},
       {t:'叙事类——AI辅助写故事/剧本/文章，内容为王',s:{CREATE:2,Q4:'B'}},
@@ -1228,5 +1228,9 @@ function reset(){
   show('s-start');
 }
 </script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
